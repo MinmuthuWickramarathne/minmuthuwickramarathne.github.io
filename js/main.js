@@ -8,6 +8,9 @@
  *   3. Count-up animation for the numbers on the home page
  *   4. Revealing sections as they scroll into view
  *   5. Category filters on the projects page
+ *   6. Light / dark theme toggle
+ *   7. Cursor spotlight on cards
+ *   8. Copy-email button with a small toast message
  *
  * Plain JavaScript, no libraries. Everything is wrapped in a block { ... }
  * so these variables don't leak into the global scope.
@@ -109,5 +112,70 @@
       card.classList.remove('pop');
       if (show && !reduce) { void card.offsetWidth; card.classList.add('pop'); }
     });
+  }));
+
+  /* ---------- 6. Light / dark theme toggle ---------- */
+  // The saved choice is applied by a tiny script in each page's <head> before
+  // anything is drawn, so this part only handles clicks on the button.
+  const root = document.documentElement;
+  const themeBtn = document.getElementById('themeBtn');
+  const systemDark = matchMedia('(prefers-color-scheme: dark)');
+  const currentTheme = () => root.dataset.theme || (systemDark.matches ? 'dark' : 'light');
+  const labelTheme = () => {
+    const next = currentTheme() === 'dark' ? 'light' : 'dark';
+    themeBtn.setAttribute('aria-label', 'Switch to ' + next + ' theme');
+    themeBtn.title = 'Switch to ' + next + ' theme';
+  };
+  if (themeBtn) {
+    labelTheme();
+    systemDark.addEventListener('change', labelTheme); // the OS setting changed while the page was open
+    themeBtn.addEventListener('click', () => {
+      const next = currentTheme() === 'dark' ? 'light' : 'dark';
+      const apply = () => {
+        root.dataset.theme = next;
+        try { localStorage.setItem('theme', next); } catch (e) { /* private mode: just don't save it */ }
+        labelTheme();
+      };
+      // Without View Transitions support (or with reduced motion) just switch instantly.
+      if (!document.startViewTransition || reduce) return apply();
+      // Otherwise reveal the new theme in a circle growing out of the button.
+      const r = themeBtn.getBoundingClientRect();
+      root.style.setProperty('--vx', r.left + r.width / 2 + 'px');
+      root.style.setProperty('--vy', r.top + r.height / 2 + 'px');
+      root.classList.add('theming');
+      document.startViewTransition(apply).finished.finally(() => root.classList.remove('theming'));
+    });
+  }
+
+  /* ---------- 7. Card spotlight ---------- */
+  // Tracks the pointer position inside each card as CSS variables (--mx, --my);
+  // the glow itself is a radial gradient in style.css. Only for mouse/trackpad.
+  if (matchMedia('(hover: hover) and (pointer: fine)').matches && !reduce) {
+    document.querySelectorAll('.card, .feature').forEach(el => {
+      el.addEventListener('pointermove', e => {
+        const r = el.getBoundingClientRect();
+        el.style.setProperty('--mx', e.clientX - r.left + 'px');
+        el.style.setProperty('--my', e.clientY - r.top + 'px');
+      });
+    });
+  }
+
+  /* ---------- 8. Copy email button + toast ---------- */
+  const toast = document.getElementById('toast');
+  let toastTimer;
+  const showToast = msg => {
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
+  };
+  document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(b.dataset.copy);
+      showToast('Email address copied');
+    } catch (e) {
+      // Clipboard can be blocked (e.g. some in-app browsers), so fall back to opening the mail app.
+      location.href = 'mailto:' + b.dataset.copy;
+    }
   }));
 }

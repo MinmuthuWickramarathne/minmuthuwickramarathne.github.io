@@ -17,17 +17,23 @@ I built this site from scratch with plain **HTML, CSS and JavaScript**. It uses 
 | `index.html` | Home page: intro, animated bone-scan illustration, key numbers, research preview and selected projects |
 | `research.html` | My final-year project: *Feasibility of machine learning for nuclear bone scan analysis* |
 | `projects.html` | All my projects, with filters for AI and vision, cloud and data, and robotics |
-| `about.html` | Bio, education, skills and interests |
+| `about.html` | Bio, education, Year 2 module results, skills and interests |
+| `404.html` | Custom "page not found" page, used automatically by GitHub Pages |
 | `cv.pdf` | My CV |
 
 ### Features
 
 - **Responsive design.** Layouts use CSS Grid and Flexbox, and font sizes use `clamp()`, so the site works on phones, tablets and desktops.
-- **Light and dark mode.** The site follows the visitor's system theme using CSS `light-dark()` and custom properties.
+- **Light and dark mode.** The site follows the visitor's system theme using CSS `light-dark()` and custom properties. A toggle in the header lets visitors override it, and the choice is saved in `localStorage`. A small inline script applies the saved theme before the page is drawn, so it never flashes the wrong colours.
+- **Smooth transitions.** The site uses the View Transitions API to crossfade between pages while the header stays in place. Switching theme reveals the new colours in a circle that grows from the toggle button. Browsers without support just skip the effect.
+- **Card spotlight.** A soft glow follows the cursor across project cards. It's driven by CSS variables updated on `pointermove`, and only on devices with a mouse or trackpad.
+- **Module results meter.** The About page shows each Year 2 result as a four-step meter for NTU's First-Class bands. It's plain HTML and CSS, animated when it scrolls into view.
+- **Link previews.** Open Graph tags and a 1200×630 preview image (`assets/og-image.png`, made from `assets/og-image.svg`) give a proper card when the site is shared on LinkedIn, WhatsApp and similar apps.
+- **Copy email button** with a small accessible toast message.
 - **Animated SVG illustration.** The home page shows a hand-drawn "bone scan" with a scanning line, pulsing hot spots and detection boxes, animated with CSS only. It's an illustration, not real patient data.
 - **Scroll animations.** Sections fade in as they come into view, using the `IntersectionObserver` API, and the stats count up.
 - **Project filters.** A small piece of JavaScript shows or hides project cards by category.
-- **Accessibility.** The pages use semantic HTML, ARIA labels on the menu and filters, and visible keyboard focus styles. All animations turn off when the visitor has *reduced motion* enabled.
+- **Accessibility.** The pages use semantic HTML, ARIA labels on the menu and filters, visible keyboard focus styles and a "skip to content" link. All animations turn off when the visitor has *reduced motion* enabled.
 - **Works without JavaScript.** All content is still visible if JavaScript is turned off.
 
 ---
@@ -40,11 +46,15 @@ I built this site from scratch with plain **HTML, CSS and JavaScript**. It uses 
 ├── research.html     # Research / final-year project
 ├── projects.html     # Projects with filters
 ├── about.html        # About me, education and skills
+├── 404.html          # "Page not found" page
 ├── cv.pdf            # Downloadable CV
+├── assets/
+│   ├── og-image.png  # Link-preview image (1200×630)
+│   └── og-image.svg  # Editable source for the preview image
 ├── css/
 │   └── style.css     # All styles (one shared stylesheet)
 ├── js/
-│   └── main.js       # Menu, scroll effects, counters and filters
+│   └── main.js       # Menu, scroll effects, counters, filters, theme, spotlight, copy
 └── README.md
 ```
 
@@ -80,6 +90,7 @@ git push
 - **Add a project:** in `projects.html`, copy an existing `<article class="card">` block, edit the text and set `data-cat` to `ai`, `cloud` or `robotics`. Use a space to give it more than one category, for example `"cloud ai"`.
 - **Update research progress:** in `research.html`, change the badge on a step from `<span class="st prog">In progress</span>` to `<span class="st done">Done</span>`.
 - **Change colours:** edit the variables at the top of `css/style.css`.
+- **Update the preview image:** edit `assets/og-image.svg`, then export it as a PNG with `rsvg-convert -w 1200 -h 630 assets/og-image.svg -o assets/og-image.png`.
 
 ---
 

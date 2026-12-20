@@ -42,7 +42,8 @@
 /* scroll-padding-top stops the fixed header from covering #contact when jumping to it */
 html{scroll-behavior:smooth;scroll-padding-top:calc(var(--head) + 16px)}
 body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip;animation:pagein .6s var(--ease) both}
-h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;font-weight:600;line-height:1.06;margin:0}
+/* text-wrap:balance evens out line lengths in headings so there is no single word left on the last line */
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;font-weight:600;line-height:1.06;margin:0;text-wrap:balance}
 h1{font-size:clamp(42px,6.4vw,72px);letter-spacing:-.01em}
 h2{font-size:clamp(32px,4.2vw,48px);margin-bottom:18px}
 h3{font-size:22px;margin-bottom:8px}
@@ -53,7 +54,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset
 /* .band = a full-width page section; .wrap = centred content column */
 .band{padding-block:clamp(56px,8vw,112px);padding-inline:max(5vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
-.lede{font-size:clamp(18px,1.6vw,21px);color:var(--mute)}
+.lede{font-size:clamp(18px,1.6vw,21px);color:var(--mute);text-wrap:pretty}
 .sub{color:var(--mute);font-weight:500;margin-bottom:10px}
 .alt{background:var(--bg2)}
 .dark{background:var(--deep);color:#fff}
@@ -121,6 +122,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset
 /* Faint dot grid that fades out towards the bottom */
 .page-hero::after{content:"";position:absolute;inset:0;background-image:radial-gradient(#ffffff14 1px,transparent 1.5px);background-size:26px 26px;mask-image:linear-gradient(to bottom,#000 30%,transparent);-webkit-mask-image:linear-gradient(to bottom,#000 30%,transparent);pointer-events:none}
 .page-hero>.wrap{position:relative;z-index:1}
+.page-hero h1{margin-bottom:18px}
 .page-hero .lede{color:#d4e6e3;max-width:40ch}
 .page-hero .sub{color:var(--mint)}
 /* Hero text slides up one line after another */
@@ -134,7 +136,8 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset
 /* Home hero */
 .home-hero{min-height:min(900px,100svh);display:flex;align-items:center;padding-bottom:clamp(48px,7vw,96px)}
 .home-hero .wrap{width:100%;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(28px,5vw,80px);align-items:center}
-.home-hero h1{margin:4px 0 20px}
+/* Slightly smaller than other page titles: the long surname has to fit next to the scan illustration */
+.home-hero h1{margin:4px 0 20px;font-size:clamp(40px,5.2vw,70px)}
 @media(max-width:860px){.home-hero .wrap{grid-template-columns:minmax(0,1fr)}.home-hero{min-height:0}}
 
 /* Animated scan (home page SVG)
@@ -273,6 +276,90 @@ html.js .rv.in{opacity:1;transform:none}
 .site-foot nav{display:flex;flex-wrap:wrap;gap:18px}
 .site-foot a{text-decoration:none}
 .site-foot a:hover{color:#fff}
+
+/* ===== Theme toggle =====
+   Sits in the header. Shows a moon in light mode and a sun in dark mode.
+   Which mode is "current" depends on a saved choice (data-theme) or, if there
+   isn't one, the visitor's system setting. */
+.theme-btn{display:grid;place-items:center;width:42px;height:42px;border:0;border-radius:12px;background:#ffffff14;color:#fff;cursor:pointer;flex:none;transition:background .25s,transform .4s var(--ease)}
+.theme-btn:hover{background:#ffffff26}
+.theme-btn:active{transform:scale(.92)}
+.theme-btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.theme-btn .sun{display:none}
+:root[data-theme=dark] .theme-btn .sun{display:block}
+:root[data-theme=dark] .theme-btn .moon{display:none}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme=light]) .theme-btn .sun{display:block}
+  :root:not([data-theme=light]) .theme-btn .moon{display:none}
+}
+@media(max-width:820px){
+  .theme-btn{order:2;margin-left:auto}
+  .menu-btn{order:3}
+}
+
+/* ===== Page and theme transitions (View Transitions API) =====
+   Supported browsers crossfade between pages while the header stays still.
+   Browsers without support just load pages normally. */
+@media (prefers-reduced-motion:no-preference){
+  @view-transition{navigation:auto}
+}
+.site-head{view-transition-name:site-head}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.35s}
+/* Switching theme reveals the new colours in a circle growing from the
+   button. The "theming" class is only added during a theme switch, so page
+   navigations keep the normal crossfade. --vx/--vy are set in main.js. */
+.theming::view-transition-old(root){animation:none}
+.theming::view-transition-new(root){animation:reveal .65s var(--ease)}
+@keyframes reveal{from{clip-path:circle(0 at var(--vx,50%) var(--vy,0))}to{clip-path:circle(150vmax at var(--vx,50%) var(--vy,0))}}
+
+/* ===== Card spotlight =====
+   A soft glow that follows the cursor over cards. main.js updates --mx/--my.
+   isolation + z-index:-1 keeps the glow above the card background but under the text. */
+.card,.feature{isolation:isolate}
+.card::before,.feature::before{content:"";position:absolute;inset:0;border-radius:inherit;z-index:-1;pointer-events:none;opacity:0;transition:opacity .4s;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),#ff5a4e1f,transparent 60%)}
+.card:hover::before,.feature:hover::before{opacity:1}
+.feature{position:relative}
+.wide::before{background:radial-gradient(520px circle at var(--mx,50%) var(--my,50%),#ffffff14,transparent 60%)}
+
+/* ===== Skip link (accessibility) =====
+   Hidden until a keyboard user presses Tab, then lets them jump past the menu. */
+.skip{position:fixed;top:10px;left:10px;z-index:50;padding:10px 16px;border-radius:10px;background:var(--acc);color:#fff;font-weight:600;text-decoration:none;transform:translateY(-160%);transition:transform .25s var(--ease)}
+.skip:focus{transform:none}
+
+/* ===== Copy email button + toast message ===== */
+.mail-row{display:flex;flex-wrap:wrap;align-items:center;gap:14px}
+.copy{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid #ffffff40;background:transparent;color:#fff;font:inherit;font-size:14px;font-weight:600;cursor:pointer;transition:background .25s,border-color .25s}
+.copy:hover{background:#ffffff14;border-color:#ffffff80}
+.copy svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.toast{position:fixed;left:50%;bottom:24px;z-index:60;padding:12px 18px;border-radius:12px;background:var(--ink);color:var(--bg);font-weight:600;font-size:15px;box-shadow:0 18px 40px -16px #0008;transform:translate(-50%,140%);opacity:0;transition:transform .4s var(--ease),opacity .4s;pointer-events:none}
+.toast.show{transform:translate(-50%,0);opacity:1}
+
+/* ===== Module results (about page) =====
+   Each row has a 4-step meter for NTU's First-Class bands:
+   Low, Mid, High and Exceptional. --lvl (1-4) says how many steps are filled,
+   and the fill animates in when the list scrolls into view. */
+.results{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.results li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 20px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.results li:first-child{border-top:2px solid var(--ink)}
+.results .mod{font-weight:600}
+.results .mod small{display:block;font-weight:400;color:var(--mute);font-size:14px;margin-top:2px}
+.results .grade{font-size:14px;font-weight:600;color:var(--acc-ink);text-align:right;white-space:nowrap}
+.meter{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;height:8px}
+.meter i{border-radius:4px;background:var(--line);position:relative;overflow:hidden}
+.meter i::after{content:"";position:absolute;inset:0;background:var(--acc);transform:scaleX(0);transform-origin:left;transition:transform .5s var(--ease)}
+.meter i:nth-child(2)::after{transition-delay:.12s}.meter i:nth-child(3)::after{transition-delay:.24s}.meter i:nth-child(4)::after{transition-delay:.36s}
+.in .meter[data-lvl="1"] i:nth-child(-n+1)::after,
+.in .meter[data-lvl="2"] i:nth-child(-n+2)::after,
+.in .meter[data-lvl="3"] i:nth-child(-n+3)::after,
+.in .meter[data-lvl="4"] i::after,
+html:not(.js) .meter i::after{transform:none}
+html:not(.js) .meter[data-lvl="1"] i:nth-child(n+2)::after,html:not(.js) .meter[data-lvl="2"] i:nth-child(n+3)::after,html:not(.js) .meter[data-lvl="3"] i:nth-child(4)::after{transform:scaleX(0)}
+/* Band names line up under the four steps of the meter */
+.legend{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;font-size:13px;color:var(--mute);margin-top:12px}
+
+/* ===== 404 page ===== */
+.nf{min-height:100svh;display:flex;align-items:center}
+.nf .code{font-family:"Source Serif 4",Georgia,serif;font-size:clamp(96px,18vw,200px);line-height:.9;color:var(--acc);margin:0 0 10px}
 
 /* ===== Accessibility: reduced motion =====
    If the visitor has asked their OS for less motion, turn off all animations and transitions. */
