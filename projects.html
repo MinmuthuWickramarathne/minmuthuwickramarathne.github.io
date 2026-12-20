@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projects | Minmuthu Wickramarathne</title>
+<meta name="claude:search" content="Projects page of a personal portfolio. Visitors filter project cards by category, such as AI and vision, cloud and data, or robotics, and read what each project does, what was learned and the tools used. A featured banner links to the research project. A modern developer portfolio grid.">
+<meta name="description" content="Machine learning, computer vision, cloud and data engineering projects.">
+<meta name="theme-color" content="#0d2c2e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23ff5a4e'/%3E%3Ctext x='16' y='21' font-family='Georgia' font-size='14' fill='white' text-anchor='middle'%3EMW%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<header class="site-head" id="head">
+  <div class="head-in">
+    <a class="brand" href="index.html"><span class="mark">MW</span><span class="nm">Minmuthu Wickramarathne</span></a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="siteNav" aria-label="Open menu"><span></span><span></span></button>
+    <nav id="siteNav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="research.html">Research</a>
+      <a href="projects.html" aria-current="page">Projects</a>
+      <a href="about.html">About</a>
+      <a class="nav-cta" href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+<main>
+
+<section class="page-hero band">
+  <div class="wrap hero-in">
+    <p class="sub">Projects</p>
+    <h1>Things I've built</h1>
+    <p class="lede">From real-time computer vision to distributed systems. Each one taught me something I now use in my research.</p>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="filters rv" role="group" aria-label="Filter projects">
+      <button type="button" data-f="all" aria-pressed="true">All</button>
+      <button type="button" data-f="ai" aria-pressed="false">AI and vision</button>
+      <button type="button" data-f="cloud" aria-pressed="false">Cloud and data</button>
+      <button type="button" data-f="robotics" aria-pressed="false">Robotics</button>
+    </div>
+    <div class="grid" id="projGrid">
+      <article class="card wide rv">
+        <div>
+          <p class="kind">Final-year project · research</p>
+          <h3>Feasibility of machine learning for nuclear bone scan analysis</h3>
+          <p>My main project, with an NHS hospital's Nuclear Medicine team: baseline, image-only and multimodal models on a small clinical dataset.</p>
+        </div>
+        <a class="btn solid" href="research.html">Read about it <span class="ar">→</span></a>
+      </article>
+      <article class="card rv" data-cat="ai" style="--d:0">
+        <p class="kind">Personal project </p>
+        <h3>Vision AI Engine: real-time traffic detection, tracking and counting</h3>
+        <p>A pipeline that detects and tracks vehicles and pedestrians in video, counting them by class and direction as they cross a configurable line, at about 29 FPS on a laptop CPU. Available through a FastAPI web service for image detection and video counting.</p>
+        <p class="learn">Includes unit tests for the counting logic and an evaluation script that compares counts against hand-labelled ground truth.</p>
+        <ul class="tags"><li>Python</li><li>YOLO</li><li>Object tracking</li><li>FastAPI</li></ul>
+        <div class="foot"><a class="more" href="https://github.com/MinmuthuWickramarathne">Code on GitHub <span class="ar">→</span></a></div>
+      </article>
+      <article class="card rv" data-cat="ai" style="--d:1">
+        <p class="kind">AI coursework <span class="st prog">In progress</span></p>
+        <h3>AI chatbot with CNN image classification</h3>
+        <p>A musical instruments assistant. It recognises what's in an uploaded image with a CNN trained from scratch, answers questions by finding the closest match using lemmatisation, TF-IDF and cosine similarity, and recommends the best set of items within the user's limits with a search algorithm.</p>
+        <p class="learn">Learning: how to train and evaluate a CNN properly, and why test accuracy can mislead on small datasets.</p>
+        <ul class="tags"><li>Python</li><li>CNN</li><li>NLP</li><li>Search</li></ul>
+        <div class="foot"><a class="more" href="https://github.com/MinmuthuWickramarathne">Code on GitHub <span class="ar">→</span></a></div>
+      </article>
+      <article class="card rv" data-cat="cloud ai" style="--d:2">
+        <p class="kind">Cloud coursework <span class="st prog">In progress</span></p>
+        <h3>Cloud-native computer vision monitoring system</h3>
+        <p>Spring Boot microservices, including an image-upload REST service that sends CCTV snapshots to a containerised object-recognition service. Detections are stored in Azure Cosmos DB, and a separate monitoring service lets staff look up results by location.</p>
+        <p class="learn">Learning: microservice design, document database design, and testing performance with JMeter rather than assuming it.</p>
+        <ul class="tags"><li>Java</li><li>Spring Boot</li><li>Docker</li><li>Azure Cosmos DB</li><li>JMeter</li></ul>
+        <div class="foot"><a class="more" href="https://github.com/MinmuthuWickramarathne">Code on GitHub <span class="ar">→</span></a></div>
+      </article>
+      <article class="card rv" data-cat="cloud" style="--d:0">
+        <p class="kind">Distributed databases coursework </p>
+        <h3>Big data processing with Hadoop</h3>
+        <p>Configured a multi-node Hadoop cluster and loaded over 2 million one-minute household power readings into HDFS. Java MapReduce jobs group readings into consumption bands and calculate daily energy use, with a clear approach to missing values.</p>
+        <p class="learn">Learning: how distributed storage and processing work in practice, and how to check a cluster is healthy.</p>
+        <ul class="tags"><li>Hadoop</li><li>HDFS</li><li>Java MapReduce</li></ul>
+        <div class="foot"><a class="more" href="https://github.com/MinmuthuWickramarathne">Code on GitHub <span class="ar">→</span></a></div>
+      </article>
+      <article class="card rv" data-cat="robotics" style="--d:1">
+        <p class="kind">Robotics coursework <span class="st prog">In progress</span></p>
+        <h3>Robot navigation and mapping with ROS2</h3>
+        <p>Navigation and collision avoidance for a simulated robot in Gazebo, plus experiments with 3D mapping frameworks used for SLAM.</p>
+        <p class="learn">Learning: how robots handle sensing, uncertainty and movement, in a containerised ROS2 environment.</p>
+        <ul class="tags"><li>ROS2</li><li>Gazebo</li><li>SLAM</li></ul>
+        <div class="foot"><a class="more" href="https://github.com/MinmuthuWickramarathne">Code on GitHub <span class="ar">→</span></a></div>
+      </article>
+    </div>
+  </div>
+</section>
+</main>
+<section class="contact band" id="contact">
+  <div class="wrap">
+    <div class="rv">
+      <p class="sub">Get in touch</p>
+      <h2>Let's talk about medical AI.</h2>
+      <p>I'm looking for a funded PhD in medical imaging or healthcare AI, and I'm always happy to hear about research collaborations.</p>
+      <a class="big-mail" href="mailto:minmuthuhasith@gmail.com">minmuthuhasith@gmail.com</a>
+    </div>
+    <div class="btns rv" style="--d:2">
+      <a class="btn solid" href="mailto:minmuthuhasith@gmail.com">Email me <span class="ar">→</span></a>
+      <a class="btn" href="https://github.com/MinmuthuWickramarathne">GitHub</a>
+      <a class="btn" href="https://www.linkedin.com/in/minmuthu-wickramarathne-88a8512bb/">LinkedIn</a>
+      <a class="btn" href="cv.pdf">CV (PDF)</a>
+    </div>
+  </div>
+</section>
+<footer class="site-foot">
+  <div class="wrap">
+    <span>© 2026 Minmuthu Wickramarathne · Nottingham, UK</span>
+    <nav aria-label="Footer"><a href="index.html">Home</a><a href="research.html">Research</a><a href="projects.html">Projects</a><a href="about.html">About</a></nav>
+  </div>
+</footer>
+<script src="js/main.js"></script>
+</body>
+</html>

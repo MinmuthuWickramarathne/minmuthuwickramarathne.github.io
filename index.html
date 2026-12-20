@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Minmuthu Wickramarathne</title>
+<meta name="claude:search" content="Home page of a personal portfolio website for a computer science student focused on medical AI and medical imaging. It opens with a deep teal hero and an animated bone-scan illustration, then shows key numbers, a featured research project, selected projects and contact links. A modern academic homepage and developer portfolio.">
+<meta name="description" content="Final-year Computer Science (AI) student at Nottingham Trent University working on machine learning for medical imaging.">
+<meta name="theme-color" content="#0d2c2e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23ff5a4e'/%3E%3Ctext x='16' y='21' font-family='Georgia' font-size='14' fill='white' text-anchor='middle'%3EMW%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<header class="site-head" id="head">
+  <div class="head-in">
+    <a class="brand" href="index.html"><span class="mark">MW</span><span class="nm">Minmuthu Wickramarathne</span></a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="siteNav" aria-label="Open menu"><span></span><span></span></button>
+    <nav id="siteNav" aria-label="Main">
+      <a href="index.html" aria-current="page">Home</a>
+      <a href="research.html">Research</a>
+      <a href="projects.html">Projects</a>
+      <a href="about.html">About</a>
+      <a class="nav-cta" href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+<main>
+
+<section class="page-hero home-hero band">
+  <div class="wrap">
+    <div class="hero-in">
+      <p class="sub">Final-year Computer Science (AI) · Nottingham Trent University</p>
+      <h1>Minmuthu Wickramarathne</h1>
+      <p class="lede">I build machine learning for medical imaging, with a focus on helping clinicians spot disease earlier and decide with more confidence.</p>
+      <div class="btns">
+        <a class="btn solid" href="research.html">See my research <span class="ar">→</span></a>
+        <a class="btn" href="projects.html">View projects</a>
+      </div>
+    </div>
+    <figure class="scan" aria-label="Animated illustration of a whole-body bone scan being analysed, with highlighted regions and detection boxes">
+  <svg viewBox="0 0 200 500" role="img">
+    <defs>
+      <filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="1.6"/></filter>
+      <filter id="glow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="3.5"/></filter>
+      <linearGradient id="film" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbfcfb"/><stop offset="1" stop-color="#e8eeec"/></linearGradient>
+      <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff5a4e" stop-opacity="0"/><stop offset="1" stop-color="#ff5a4e" stop-opacity=".22"/></linearGradient>
+      <clipPath id="frame"><rect width="200" height="500" rx="10"/></clipPath>
+    </defs>
+    <rect width="200" height="500" rx="10" fill="url(#film)"/>
+    <g filter="url(#soft)" stroke="#3b4446" stroke-linecap="round" fill="none" opacity=".85">
+      <ellipse cx="100" cy="44" rx="25" ry="29" stroke-width="7"/>
+      <path d="M62 96 Q100 86 138 96" stroke-width="6"/>
+      <g stroke-width="4.5">
+        <path d="M95 110 Q70 104 62 124"/><path d="M105 110 Q130 104 138 124"/>
+        <path d="M95 126 Q68 120 60 142"/><path d="M105 126 Q132 120 140 142"/>
+        <path d="M95 142 Q68 136 60 158"/><path d="M105 142 Q132 136 140 158"/>
+        <path d="M95 158 Q70 152 62 174"/><path d="M105 158 Q130 152 138 174"/>
+        <path d="M95 174 Q72 168 66 188"/><path d="M105 174 Q128 168 134 188"/>
+        <path d="M95 190 Q76 185 72 200"/><path d="M105 190 Q124 185 128 200"/>
+      </g>
+      <g fill="#3b4446" stroke="none">
+        <circle cx="100" cy="82" r="5"/><circle cx="100" cy="95" r="5"/><circle cx="100" cy="108" r="5.5"/><circle cx="100" cy="121" r="5.5"/><circle cx="100" cy="134" r="5.5"/><circle cx="100" cy="147" r="6"/><circle cx="100" cy="160" r="6"/><circle cx="100" cy="173" r="6"/><circle cx="100" cy="186" r="6.5"/><circle cx="100" cy="199" r="6.5"/><circle cx="100" cy="212" r="7"/><circle cx="100" cy="225" r="7"/><circle cx="100" cy="238" r="7"/><circle cx="100" cy="251" r="7"/>
+      </g>
+      <path d="M100 262 Q78 254 66 268 Q62 292 84 302 Q96 300 100 290 Q104 300 116 302 Q138 292 134 268 Q122 254 100 262Z" stroke-width="6"/>
+      <path d="M62 98 L48 190 L40 268" stroke-width="6"/><path d="M138 98 L152 190 L160 268" stroke-width="6"/>
+      <path d="M86 302 L80 392 L82 478" stroke-width="7"/><path d="M114 302 L120 392 L118 478" stroke-width="7"/>
+    </g>
+    <g fill="#ff5a4e">
+      <circle cx="100" cy="186" r="7" filter="url(#glow)"/>
+      <circle cx="132" cy="148" r="5.5" filter="url(#glow)"/>
+      <circle cx="120" cy="280" r="6" filter="url(#glow)"/>
+    </g>
+    <g fill="none" stroke="#ff5a4e" stroke-width="1.4">
+      <circle class="ring" cx="100" cy="186" r="8"/>
+      <circle class="ring" cx="132" cy="148" r="7"/>
+      <circle class="ring" cx="120" cy="280" r="7.5"/>
+    </g>
+    <g fill="none" stroke="#d8392d" stroke-width="1.6">
+      <rect class="box" x="86" y="172" width="28" height="28" rx="2"/>
+      <rect class="box" x="121" y="137" width="22" height="22" rx="2"/>
+      <rect class="box" x="107" y="267" width="26" height="26" rx="2"/>
+    </g>
+    <g font-family="Hanken Grotesk, sans-serif" font-size="9" fill="#b3261e">
+      <text class="lbl" x="30" y="190">candidate</text>
+      <text class="lbl" x="148" y="146">candidate</text>
+      <text class="lbl" x="138" y="285">candidate</text>
+    </g>
+    <g clip-path="url(#frame)"><g class="sweep"><rect x="0" y="0" width="200" height="40" fill="url(#beam)"/><rect x="0" y="39" width="200" height="1.5" fill="#ff5a4e" opacity=".8"/></g></g>
+  </svg>
+  <figcaption><span>Bone scan, anterior view</span><span>Illustration, not patient data</span></figcaption>
+</figure>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap stats">
+    <div class="stat rv"><b>First</b><span>Class results in Years 1 and 2</span></div>
+    <div class="stat rv" style="--d:1"><b data-to="50">50</b><span>Patients in my final-year project dataset</span></div>
+    <div class="stat rv" style="--d:2"><b data-to="29">29</b><span>FPS real-time detection on a laptop CPU</span></div>
+    <div class="stat rv" style="--d:3"><b data-to="2" data-suf="M+">2M+</b><span>Power readings processed with Hadoop</span></div>
+  </div>
+</section>
+
+<section class="band alt">
+  <div class="wrap">
+    <div class="head-row rv"><h2>Current research</h2><a class="more" href="research.html">Full project details <span class="ar">→</span></a></div>
+    <article class="feature rv" style="--d:1">
+      <div>
+        <p class="sub">Final-year project · 2026–27 · in progress</p>
+        <h3>Feasibility of machine learning for nuclear bone scan analysis</h3>
+        <p>With an NHS hospital's Nuclear Medicine team, I'm testing which lesion characteristics, such as the number of lesions and the body regions involved, can realistically be predicted from bone scans and patient information.</p>
+        <p>With 50 patients, the data is small and imbalanced, so the focus is on results that are reliable and would generalise, not one high accuracy figure.</p>
+        <ul class="tags"><li>PyTorch</li><li>Multimodal learning</li><li>Medical imaging</li></ul>
+      </div>
+      <ol class="steps" aria-label="Project stages">
+        <li><div><b>Clean and link the data</b><span>Each patient matched to their scan</span></div></li>
+        <li><div><b>Prepare the scans</b><span>Anterior and posterior views split out</span></div></li>
+        <li><div><b>Define the targets</b><span>40 lesion locations grouped into body regions</span></div></li>
+        <li><div><b>Build and evaluate models</b><span>Baseline, image-only and multimodal</span></div></li>
+      </ol>
+    </article>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="head-row rv"><h2>Selected projects</h2><a class="more" href="projects.html">All projects <span class="ar">→</span></a></div>
+    <div class="grid">
+      <article class="card rv">
+        <p class="kind">Personal project</p>
+        <h3>Vision AI Engine</h3>
+        <p>Real-time detection, tracking and counting of vehicles and pedestrians in video, at about 29 FPS on a laptop CPU, served through FastAPI.</p>
+        <ul class="tags"><li>YOLO</li><li>Tracking</li><li>FastAPI</li></ul>
+        <div class="foot"><a class="more stretch" href="projects.html">Read more <span class="ar">→</span></a></div>
+      </article>
+      <article class="card rv" style="--d:1">
+        <p class="kind">AI coursework</p>
+        <h3>AI chatbot with CNN image classification</h3>
+        <p>A musical instruments assistant with a CNN trained from scratch, TF-IDF question matching and a search-based recommender.</p>
+        <ul class="tags"><li>CNN</li><li>NLP</li><li>Search</li></ul>
+        <div class="foot"><a class="more stretch" href="projects.html">Read more <span class="ar">→</span></a></div>
+      </article>
+      <article class="card rv" style="--d:2">
+        <p class="kind">Cloud coursework</p>
+        <h3>Cloud-native vision monitoring</h3>
+        <p>Spring Boot microservices sending CCTV snapshots to a containerised object-recognition service, with results in Azure Cosmos DB.</p>
+        <ul class="tags"><li>Spring Boot</li><li>Docker</li><li>Azure</li></ul>
+        <div class="foot"><a class="more stretch" href="projects.html">Read more <span class="ar">→</span></a></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <div class="callout rv">
+      <div><h2>Looking for a funded PhD in medical AI</h2><p>Graduating May 2027 and ready to start research from autumn 2027.</p></div>
+      <a class="btn solid" href="#contact">Get in touch <span class="ar">→</span></a>
+    </div>
+  </div>
+</section>
+</main>
+<section class="contact band" id="contact">
+  <div class="wrap">
+    <div class="rv">
+      <p class="sub">Get in touch</p>
+      <h2>Let's talk about medical AI.</h2>
+      <p>I'm looking for a funded PhD in medical imaging or healthcare AI, and I'm always happy to hear about research collaborations.</p>
+      <a class="big-mail" href="mailto:minmuthuhasith@gmail.com">minmuthuhasith@gmail.com</a>
+    </div>
+    <div class="btns rv" style="--d:2">
+      <a class="btn solid" href="mailto:minmuthuhasith@gmail.com">Email me <span class="ar">→</span></a>
+      <a class="btn" href="https://github.com/MinmuthuWickramarathne">GitHub</a>
+      <a class="btn" href="https://www.linkedin.com/in/minmuthu-wickramarathne-88a8512bb/">LinkedIn</a>
+      <a class="btn" href="cv.pdf">CV (PDF)</a>
+    </div>
+  </div>
+</section>
+<footer class="site-foot">
+  <div class="wrap">
+    <span>© 2026 Minmuthu Wickramarathne · Nottingham, UK</span>
+    <nav aria-label="Footer"><a href="index.html">Home</a><a href="research.html">Research</a><a href="projects.html">Projects</a><a href="about.html">About</a></nav>
+  </div>
+</footer>
+<script src="js/main.js"></script>
+</body>
+</html>

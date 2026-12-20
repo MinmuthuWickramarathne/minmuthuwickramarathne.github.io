@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research | Minmuthu Wickramarathne</title>
+<meta name="claude:search" content="Research page of a personal portfolio about machine learning for medical imaging. It describes a final-year feasibility study on nuclear bone scan analysis with its question, data, approach, evaluation and progress steps, followed by research interests and what the student is looking for next.">
+<meta name="description" content="Research in machine learning for medical imaging: a feasibility study on nuclear bone scan analysis.">
+<meta name="theme-color" content="#0d2c2e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23ff5a4e'/%3E%3Ctext x='16' y='21' font-family='Georgia' font-size='14' fill='white' text-anchor='middle'%3EMW%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<header class="site-head" id="head">
+  <div class="head-in">
+    <a class="brand" href="index.html"><span class="mark">MW</span><span class="nm">Minmuthu Wickramarathne</span></a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="siteNav" aria-label="Open menu"><span></span><span></span></button>
+    <nav id="siteNav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="research.html" aria-current="page">Research</a>
+      <a href="projects.html">Projects</a>
+      <a href="about.html">About</a>
+      <a class="nav-cta" href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+<main>
+
+<section class="page-hero band">
+  <div class="wrap hero-in">
+    <p class="sub">Research</p>
+    <h1>Making machine learning useful in clinical imaging</h1>
+    <p class="lede">Clinical data is scarce, messy and high-stakes. I'm interested in models that are honest about what they can and can't do.</p>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap split">
+    <div class="rv">
+      <p class="sub">Final-year project · Nottingham Trent University · 2026–27</p>
+      <h2>Feasibility of machine learning for nuclear bone scan analysis</h2>
+      <p>In collaboration with an NHS hospital's Nuclear Medicine team, I'm investigating how far machine learning can analyse whole-body nuclear bone scans from patients with suspected bone metastasis.</p>
+      <p>The question isn't just "can a model detect lesions?" but which lesion characteristics, such as the number of lesions and the body regions involved, can realistically be predicted from the scan images and patient information.</p>
+      <p>Working with real patient data has shown me how different clinical AI is from textbook examples, and that's what I want to keep exploring.</p>
+      <p class="note">No patient images or data are shown on this site.</p>
+    </div>
+    <ol class="steps rv" style="--d:1" aria-label="Project progress">
+      <li><div><b>Clean and check the clinical dataset <span class="st done">Done</span></b><span>Validated records and matched each patient to their scan</span></div></li>
+      <li><div><b>Prepare the scans <span class="st done">Done</span></b><span>Split each whole-body scan into anterior and posterior views</span></div></li>
+      <li><div><b>Define the targets <span class="st done">Done</span></b><span>Grouped 40 sparse lesion locations into body regions, with my supervisor</span></div></li>
+      <li><div><b>Design the evaluation <span class="st prog">In progress</span></b><span>Patient-level splits so no patient appears in both training and test data</span></div></li>
+      <li><div><b>Build and compare models <span class="st prog">In progress</span></b><span>Baseline, image-only and multimodal (image + clinical) models in PyTorch</span></div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band alt">
+  <div class="wrap">
+    <h2 class="rv">How I'm approaching it</h2>
+    <div class="facts4">
+      <div class="fact rv"><h3>The data</h3><p>Bone scans and clinical information from 50 patients: a small, imbalanced dataset, typical of real clinical settings.</p></div>
+      <div class="fact rv" style="--d:1"><h3>Avoiding leakage</h3><p>Evaluation is designed at the patient level, so results reflect performance on genuinely unseen patients.</p></div>
+      <div class="fact rv" style="--d:2"><h3>Fair comparisons</h3><p>A simple baseline, an image-only model and a multimodal model, so each added piece of complexity has to earn its place.</p></div>
+      <div class="fact rv" style="--d:3"><h3>Honest results</h3><p>The focus is on whether results are reliable and would generalise, rather than reporting one high accuracy figure.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap split">
+    <div class="rv">
+      <h2>What it's teaching me</h2>
+      <p>Working responsibly with sensitive patient data. Reading research papers to plan an approach, rather than reaching for the first model that comes to mind. And explaining technical ideas clearly to non-technical clinical staff, which matters as much as the code.</p>
+    </div>
+    <div class="rv" style="--d:1">
+      <h2>What's next</h2>
+      <p>I want to continue this work through a funded PhD in medical imaging or healthcare AI, and in the long run build a career in academic research and teaching.</p>
+      <a class="more" href="#contact">Get in touch <span class="ar">→</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="band dark">
+  <div class="wrap">
+    <h2 class="rv">Research interests</h2>
+    <ul class="pills rv" style="--d:1">
+      <li>Medical image analysis</li><li>Clinical decision support</li><li>Multimodal deep learning</li><li>Learning from small datasets</li><li>Computer vision and object detection</li><li>Explainable AI</li>
+    </ul>
+  </div>
+</section>
+</main>
+<section class="contact band" id="contact">
+  <div class="wrap">
+    <div class="rv">
+      <p class="sub">Get in touch</p>
+      <h2>Let's talk about medical AI.</h2>
+      <p>I'm looking for a funded PhD in medical imaging or healthcare AI, and I'm always happy to hear about research collaborations.</p>
+      <a class="big-mail" href="mailto:minmuthuhasith@gmail.com">minmuthuhasith@gmail.com</a>
+    </div>
+    <div class="btns rv" style="--d:2">
+      <a class="btn solid" href="mailto:minmuthuhasith@gmail.com">Email me <span class="ar">→</span></a>
+      <a class="btn" href="https://github.com/MinmuthuWickramarathne">GitHub</a>
+      <a class="btn" href="https://www.linkedin.com/in/minmuthu-wickramarathne-88a8512bb/">LinkedIn</a>
+      <a class="btn" href="cv.pdf">CV (PDF)</a>
+    </div>
+  </div>
+</section>
+<footer class="site-foot">
+  <div class="wrap">
+    <span>© 2026 Minmuthu Wickramarathne · Nottingham, UK</span>
+    <nav aria-label="Footer"><a href="index.html">Home</a><a href="research.html">Research</a><a href="projects.html">Projects</a><a href="about.html">About</a></nav>
+  </div>
+</footer>
+<script src="js/main.js"></script>
+</body>
+</html>
