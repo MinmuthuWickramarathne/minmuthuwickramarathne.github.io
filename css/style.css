@@ -355,6 +355,8 @@ html.js .rv.in{opacity:1;transform:none}
 .tick{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:light-dark(var(--deep2),#24575b);color:#fff}
 .tick svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
 .star .tick{background:var(--acc)}
+.two .tick{background:transparent;border:1.5px solid var(--line);color:var(--mute)}
+.two .grade{color:var(--mute)}
 .results .mod{font-weight:600;padding-top:3px}
 .results .mod small{display:block;font-weight:500;color:var(--acc-ink);font-size:14px;margin-top:2px}
 .results .grade{font-size:14px;font-weight:600;padding-top:5px;white-space:nowrap;color:var(--ink)}
@@ -363,7 +365,8 @@ html.js .years .tick{transform:scale(.4);opacity:0;transition:transform .45s var
 html.js .years.in .tick{transform:none;opacity:1}
 .years.in li:nth-child(2) .tick{transition-delay:.06s}.years.in li:nth-child(3) .tick{transition-delay:.12s}
 .years.in li:nth-child(4) .tick{transition-delay:.18s}.years.in li:nth-child(5) .tick{transition-delay:.24s}
-.years.in li:nth-child(6) .tick{transition-delay:.3s}
+.years.in li:nth-child(6) .tick{transition-delay:.3s}.years.in li:nth-child(7) .tick{transition-delay:.36s}
+.years.in li:nth-child(8) .tick{transition-delay:.42s}
 
 /* ===== 404 page ===== */
 .nf{min-height:100svh;display:flex;align-items:center}
