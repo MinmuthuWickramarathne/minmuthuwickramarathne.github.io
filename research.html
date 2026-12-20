@@ -1,24 +1,43 @@
 <!DOCTYPE html>
 <html lang="en">
+<!--
+  research.html - Research page
+  Covers my final-year project on machine learning for nuclear bone scans:
+  the research question, progress so far, how I'm evaluating it and what's next.
+
+  Author: Minmuthu Wickramarathne
+  Plain HTML, CSS and JavaScript with no frameworks or build step,
+  so the site can be hosted directly on GitHub Pages.
+-->
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Research | Minmuthu Wickramarathne</title>
-<meta name="claude:search" content="Research page of a personal portfolio about machine learning for medical imaging. It describes a final-year feasibility study on nuclear bone scan analysis with its question, data, approach, evaluation and progress steps, followed by research interests and what the student is looking for next.">
+<!-- Page summary used by search engines and link previews -->
 <meta name="description" content="Research in machine learning for medical imaging: a feasibility study on nuclear bone scan analysis.">
 <meta name="theme-color" content="#0d2c2e">
+<!-- Favicon: a small inline SVG "MW" badge, so no extra image file is needed -->
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23ff5a4e'/%3E%3Ctext x='16' y='21' font-family='Georgia' font-size='14' fill='white' text-anchor='middle'%3EMW%3C/text%3E%3C/svg%3E">
+<!-- Fonts: Hanken Grotesk for body text, Source Serif 4 for headings.
+     preconnect opens the connection to Google Fonts early so text loads faster. -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
+<!-- One shared stylesheet for the whole site -->
 <link rel="stylesheet" href="css/style.css">
+<!-- Adds a "js" class to <html> as early as possible. The scroll-reveal styles only
+     apply when this class exists, so without JavaScript everything is still visible. -->
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
+<!-- Thin reading-progress bar at the top of the screen (driven by main.js) -->
 <div class="progress" id="progress"></div>
+<!-- ===================== HEADER / NAVIGATION =====================
+     Same on every page. aria-current="page" marks the active link. -->
 <header class="site-head" id="head">
   <div class="head-in">
     <a class="brand" href="index.html"><span class="mark">MW</span><span class="nm">Minmuthu Wickramarathne</span></a>
+    <!-- Hamburger menu button, only shown on small screens (see CSS) -->
     <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="siteNav" aria-label="Open menu"><span></span><span></span></button>
     <nav id="siteNav" aria-label="Main">
       <a href="index.html">Home</a>
@@ -31,6 +50,7 @@
 </header>
 <main>
 
+<!-- ===================== HERO ===================== -->
 <section class="page-hero band">
   <div class="wrap hero-in">
     <p class="sub">Research</p>
@@ -39,6 +59,9 @@
   </div>
 </section>
 
+<!-- ===================== FINAL-YEAR PROJECT =====================
+     Left: what the project is about. Right: progress steps with Done / In progress badges.
+     Remember to update the badges as the project moves along. -->
 <section class="band">
   <div class="wrap split">
     <div class="rv">
@@ -59,6 +82,8 @@
   </div>
 </section>
 
+<!-- ===================== METHOD =====================
+     Four short cards on the data, avoiding leakage, comparisons and evaluation. -->
 <section class="band alt">
   <div class="wrap">
     <h2 class="rv">How I'm approaching it</h2>
@@ -71,6 +96,7 @@
   </div>
 </section>
 
+<!-- ===================== WHAT I'M LEARNING / NEXT STEPS ===================== -->
 <section class="band">
   <div class="wrap split">
     <div class="rv">
@@ -85,6 +111,7 @@
   </div>
 </section>
 
+<!-- ===================== RESEARCH INTERESTS ===================== -->
 <section class="band dark">
   <div class="wrap">
     <h2 class="rv">Research interests</h2>
@@ -94,6 +121,8 @@
   </div>
 </section>
 </main>
+<!-- ===================== CONTACT =====================
+     Shared across all pages. The "Contact" link in the nav scrolls down to here. -->
 <section class="contact band" id="contact">
   <div class="wrap">
     <div class="rv">
@@ -110,12 +139,14 @@
     </div>
   </div>
 </section>
+<!-- ===================== FOOTER ===================== -->
 <footer class="site-foot">
   <div class="wrap">
     <span>© 2026 Minmuthu Wickramarathne · Nottingham, UK</span>
     <nav aria-label="Footer"><a href="index.html">Home</a><a href="research.html">Research</a><a href="projects.html">Projects</a><a href="about.html">About</a></nav>
   </div>
 </footer>
+<!-- Script loaded at the end of <body> so all the elements it uses already exist -->
 <script src="js/main.js"></script>
 </body>
 </html>

@@ -1,24 +1,43 @@
 <!DOCTYPE html>
 <html lang="en">
+<!--
+  index.html - Home page
+  Intro and hero illustration, key numbers, a preview of my final-year
+  research, a few selected projects and a short PhD call to action.
+
+  Author: Minmuthu Wickramarathne
+  Plain HTML, CSS and JavaScript with no frameworks or build step,
+  so the site can be hosted directly on GitHub Pages.
+-->
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Minmuthu Wickramarathne</title>
-<meta name="claude:search" content="Home page of a personal portfolio website for a computer science student focused on medical AI and medical imaging. It opens with a deep teal hero and an animated bone-scan illustration, then shows key numbers, a featured research project, selected projects and contact links. A modern academic homepage and developer portfolio.">
+<!-- Page summary used by search engines and link previews -->
 <meta name="description" content="Final-year Computer Science (AI) student at Nottingham Trent University working on machine learning for medical imaging.">
 <meta name="theme-color" content="#0d2c2e">
+<!-- Favicon: a small inline SVG "MW" badge, so no extra image file is needed -->
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23ff5a4e'/%3E%3Ctext x='16' y='21' font-family='Georgia' font-size='14' fill='white' text-anchor='middle'%3EMW%3C/text%3E%3C/svg%3E">
+<!-- Fonts: Hanken Grotesk for body text, Source Serif 4 for headings.
+     preconnect opens the connection to Google Fonts early so text loads faster. -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
+<!-- One shared stylesheet for the whole site -->
 <link rel="stylesheet" href="css/style.css">
+<!-- Adds a "js" class to <html> as early as possible. The scroll-reveal styles only
+     apply when this class exists, so without JavaScript everything is still visible. -->
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
+<!-- Thin reading-progress bar at the top of the screen (driven by main.js) -->
 <div class="progress" id="progress"></div>
+<!-- ===================== HEADER / NAVIGATION =====================
+     Same on every page. aria-current="page" marks the active link. -->
 <header class="site-head" id="head">
   <div class="head-in">
     <a class="brand" href="index.html"><span class="mark">MW</span><span class="nm">Minmuthu Wickramarathne</span></a>
+    <!-- Hamburger menu button, only shown on small screens (see CSS) -->
     <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="siteNav" aria-label="Open menu"><span></span><span></span></button>
     <nav id="siteNav" aria-label="Main">
       <a href="index.html" aria-current="page">Home</a>
@@ -31,6 +50,8 @@
 </header>
 <main>
 
+<!-- ===================== HERO =====================
+     Name, short intro and the animated bone scan illustration. -->
 <section class="page-hero home-hero band">
   <div class="wrap">
     <div class="hero-in">
@@ -42,6 +63,8 @@
         <a class="btn" href="projects.html">View projects</a>
       </div>
     </div>
+    <!-- Animated "bone scan" drawn in SVG. This is an illustration only, not real
+         patient data. The animations (sweep, rings, boxes, labels) live in style.css. -->
     <figure class="scan" aria-label="Animated illustration of a whole-body bone scan being analysed, with highlighted regions and detection boxes">
   <svg viewBox="0 0 200 500" role="img">
     <defs>
@@ -51,7 +74,9 @@
       <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff5a4e" stop-opacity="0"/><stop offset="1" stop-color="#ff5a4e" stop-opacity=".22"/></linearGradient>
       <clipPath id="frame"><rect width="200" height="500" rx="10"/></clipPath>
     </defs>
+    <!-- Background "film" -->
     <rect width="200" height="500" rx="10" fill="url(#film)"/>
+    <!-- Skeleton outline: skull, ribs, spine, pelvis and limbs (blurred slightly to look like a scan) -->
     <g filter="url(#soft)" stroke="#3b4446" stroke-linecap="round" fill="none" opacity=".85">
       <ellipse cx="100" cy="44" rx="25" ry="29" stroke-width="7"/>
       <path d="M62 96 Q100 86 138 96" stroke-width="6"/>
@@ -70,16 +95,19 @@
       <path d="M62 98 L48 190 L40 268" stroke-width="6"/><path d="M138 98 L152 190 L160 268" stroke-width="6"/>
       <path d="M86 302 L80 392 L82 478" stroke-width="7"/><path d="M114 302 L120 392 L118 478" stroke-width="7"/>
     </g>
+    <!-- "Hot spots": the areas a model might flag as possible lesions -->
     <g fill="#ff5a4e">
       <circle cx="100" cy="186" r="7" filter="url(#glow)"/>
       <circle cx="132" cy="148" r="5.5" filter="url(#glow)"/>
       <circle cx="120" cy="280" r="6" filter="url(#glow)"/>
     </g>
+    <!-- Pulsing rings around each hot spot -->
     <g fill="none" stroke="#ff5a4e" stroke-width="1.4">
       <circle class="ring" cx="100" cy="186" r="8"/>
       <circle class="ring" cx="132" cy="148" r="7"/>
       <circle class="ring" cx="120" cy="280" r="7.5"/>
     </g>
+    <!-- Detection boxes that "draw" themselves in, like model output -->
     <g fill="none" stroke="#d8392d" stroke-width="1.6">
       <rect class="box" x="86" y="172" width="28" height="28" rx="2"/>
       <rect class="box" x="121" y="137" width="22" height="22" rx="2"/>
@@ -90,6 +118,7 @@
       <text class="lbl" x="148" y="146">candidate</text>
       <text class="lbl" x="138" y="285">candidate</text>
     </g>
+    <!-- Scanning line that sweeps from top to bottom on a loop -->
     <g clip-path="url(#frame)"><g class="sweep"><rect x="0" y="0" width="200" height="40" fill="url(#beam)"/><rect x="0" y="39" width="200" height="1.5" fill="#ff5a4e" opacity=".8"/></g></g>
   </svg>
   <figcaption><span>Bone scan, anterior view</span><span>Illustration, not patient data</span></figcaption>
@@ -97,6 +126,8 @@
   </div>
 </section>
 
+<!-- ===================== KEY NUMBERS =====================
+     data-to is the number main.js counts up to; data-suf is an optional suffix (e.g. "M+"). -->
 <section class="band">
   <div class="wrap stats">
     <div class="stat rv"><b>First</b><span>Class results in Years 1 and 2</span></div>
@@ -106,6 +137,8 @@
   </div>
 </section>
 
+<!-- ===================== CURRENT RESEARCH (preview) =====================
+     Short version of the research page. "--d" is a small delay so items reveal one after another. -->
 <section class="band alt">
   <div class="wrap">
     <div class="head-row rv"><h2>Current research</h2><a class="more" href="research.html">Full project details <span class="ar">→</span></a></div>
@@ -127,6 +160,8 @@
   </div>
 </section>
 
+<!-- ===================== SELECTED PROJECTS =====================
+     Three highlights; the full list is on projects.html. -->
 <section class="band">
   <div class="wrap">
     <div class="head-row rv"><h2>Selected projects</h2><a class="more" href="projects.html">All projects <span class="ar">→</span></a></div>
@@ -156,6 +191,7 @@
   </div>
 </section>
 
+<!-- ===================== PhD CALL TO ACTION ===================== -->
 <section class="band" style="padding-top:0">
   <div class="wrap">
     <div class="callout rv">
@@ -165,6 +201,8 @@
   </div>
 </section>
 </main>
+<!-- ===================== CONTACT =====================
+     Shared across all pages. The "Contact" link in the nav scrolls down to here. -->
 <section class="contact band" id="contact">
   <div class="wrap">
     <div class="rv">
@@ -181,12 +219,14 @@
     </div>
   </div>
 </section>
+<!-- ===================== FOOTER ===================== -->
 <footer class="site-foot">
   <div class="wrap">
     <span>© 2026 Minmuthu Wickramarathne · Nottingham, UK</span>
     <nav aria-label="Footer"><a href="index.html">Home</a><a href="research.html">Research</a><a href="projects.html">Projects</a><a href="about.html">About</a></nav>
   </div>
 </footer>
+<!-- Script loaded at the end of <body> so all the elements it uses already exist -->
 <script src="js/main.js"></script>
 </body>
 </html>
