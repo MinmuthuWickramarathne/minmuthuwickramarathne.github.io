@@ -30,6 +30,56 @@
 <!-- Proves to Google Search Console that I own this site (needed to see search stats) -->
 <meta name="google-site-verification" content="71nGLRGVUSh8Wc4H648f0J05UEDloGjqm-DRyqxwldY">
 <meta name="theme-color" content="#0d2c2e">
+<!-- Structured data (JSON-LD): tells Google who this site is about, which can
+     give a richer search result with my name, university and profile links. -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Minmuthu Wickramarathne",
+  "url": "https://minmuthuwickramarathne.github.io/",
+  "image": "https://minmuthuwickramarathne.github.io/assets/photo.webp",
+  "jobTitle": "Computer Science (Artificial Intelligence) student",
+  "description": "Final-year Computer Science (AI) student at Nottingham Trent University working on machine learning for medical imaging.",
+  "affiliation": {
+    "@type": "CollegeOrUniversity",
+    "name": "Nottingham Trent University",
+    "url": "https://www.ntu.ac.uk/"
+  },
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Nottingham",
+    "addressCountry": "GB"
+  },
+  "knowsAbout": [
+    "Machine learning",
+    "Medical image analysis",
+    "Deep learning",
+    "PyTorch",
+    "Computer vision",
+    "Multimodal learning"
+  ],
+  "knowsLanguage": [
+    "English",
+    "Sinhala"
+  ],
+  "sameAs": [
+    "https://github.com/MinmuthuWickramarathne",
+    "https://www.linkedin.com/in/minmuthu-wickramarathne-88a8512bb/"
+  ]
+}
+</script>
+<!-- Lets phones "install" the site to the home screen, with its own icon -->
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<!-- Credits for the site (humans.txt) -->
+<link rel="author" href="/humans.txt">
+<!-- Speculation Rules: when a visitor hovers over (or starts tapping) a link to
+     another page on this site, Chrome fetches it in advance so the click feels
+     instant. Other browsers ignore this. -->
+<script type="speculationrules">
+  { "prefetch": [{ "where": { "href_matches": "/*" }, "eagerness": "moderate" }] }
+</script>
 <!-- Favicon: a small inline SVG "MW" badge, so no extra image file is needed -->
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23ff5a4e'/%3E%3Ctext x='16' y='21' font-family='Georgia' font-size='14' fill='white' text-anchor='middle'%3EMW%3C/text%3E%3C/svg%3E">
 <!-- Fonts: Hanken Grotesk for body text, Source Serif 4 for headings.
@@ -69,6 +119,11 @@
       <a href="about.html">About</a>
       <a class="nav-cta" href="#contact">Contact</a>
     </nav>
+    <!-- Opens the command palette (main.js). The shortcut label is set to ⌘K or Ctrl K for the visitor's OS. -->
+    <button class="search-btn" id="cmdkBtn" type="button" aria-label="Search the site" aria-haspopup="dialog">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg>
+      <kbd id="cmdkKey">⌘K</kbd>
+    </button>
     <!-- Light / dark theme switch (main.js). Shows a moon or a sun depending on the current theme. -->
     <button class="theme-btn" id="themeBtn" type="button" aria-label="Switch theme">
       <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
@@ -246,7 +301,7 @@
       <a class="btn solid" href="mailto:minmuthuhasith@gmail.com">Email me <span class="ar">→</span></a>
       <a class="btn" href="https://github.com/MinmuthuWickramarathne">GitHub</a>
       <a class="btn" href="https://www.linkedin.com/in/minmuthu-wickramarathne-88a8512bb/">LinkedIn</a>
-      <a class="btn" href="cv.pdf">CV (PDF)</a>
+      <a class="btn" href="cv.html">CV</a>
     </div>
   </div>
 </section>

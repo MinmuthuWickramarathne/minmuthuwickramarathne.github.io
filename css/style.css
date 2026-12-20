@@ -204,7 +204,7 @@ html.js .rv.in{opacity:1;transform:none}
 .alt .tags li{background:var(--bg)}
 .alt .card .tags li,.alt .feature .tags li{background:var(--bg2)}
 /* Status badges (Done / In progress) */
-.st{font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px}
+.st{font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px;white-space:nowrap;display:inline-block}
 .st.done{background:#d8efe9;color:#0e5a50}
 .st.prog{background:#ffe1dd;color:#a42a20}
 .head-row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px;margin-bottom:28px}
@@ -293,6 +293,94 @@ html.js .rv.in{opacity:1;transform:none}
 .site-foot a{text-decoration:none}
 .site-foot a:hover{color:#fff}
 
+/* ===== Interactive pipeline (research page) =====
+   Five equal columns. The line runs from the centre of the first stage (10%)
+   to the centre of the last (90%). --upto (1-5) sets how far the coral fill goes. */
+.pipe-track{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-bottom:28px}
+.pipe-line{position:absolute;left:10%;right:10%;top:30px;height:3px;border-radius:3px;background:#ffffff22}
+.pipe-fill{position:absolute;inset:0;right:auto;width:calc((var(--upto) - 1) / 4 * 100%);background:var(--acc);border-radius:inherit;transform:scaleX(0);transform-origin:left;transition:transform 1.2s .3s var(--ease)}
+.pipe.in .pipe-fill,html:not(.js) .pipe-fill{transform:none}
+/* The travelling "data" dot loops along the finished part of the line */
+.pipe-dot{position:absolute;top:50%;left:0;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-radius:50%;background:#fff;box-shadow:0 0 12px 3px #ff5a4eaa;opacity:0}
+.pipe.in .pipe-dot{animation:travel 3.2s 1.6s ease-in-out infinite}
+@keyframes travel{0%{left:0;opacity:0}12%{opacity:1}88%{opacity:1}100%{left:calc((var(--upto) - 1) / 4 * 100%);opacity:0}}
+.pipe-node{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:6px;padding:0 4px;background:none;border:0;color:inherit;font:inherit;cursor:pointer;text-align:center}
+.pn-ic{position:relative;display:grid;place-items:center;width:60px;height:60px;border-radius:50%;background:var(--deep2);border:2px solid #ffffff2a;color:var(--mint);transition:transform .35s var(--ease),background .3s,border-color .3s,color .3s,box-shadow .3s}
+.pn-ic svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.done .pn-ic{border-color:var(--acc)}
+/* In-progress stages: dashed ring with a slow pulse */
+.prog .pn-ic{border-style:dashed}
+.prog .pn-ic::after{content:"";position:absolute;inset:-2px;border-radius:50%;border:2px solid var(--acc);animation:nodepulse 2.4s ease-out infinite;pointer-events:none}
+@keyframes nodepulse{from{transform:scale(1);opacity:.8}to{transform:scale(1.4);opacity:0}}
+.pn-t{font-weight:600;font-size:16px}
+.pn-s{font-size:13px;color:var(--mint)}
+.pipe-node:hover .pn-ic{transform:translateY(-3px)}
+.pipe-node[aria-selected=true] .pn-ic{background:var(--acc);border-color:var(--acc);color:#fff;transform:scale(1.08);box-shadow:0 12px 30px -8px #ff5a4eaa}
+.pipe-node:focus-visible{outline:none}
+.pipe-node:focus-visible .pn-ic{outline:3px solid #fff;outline-offset:4px}
+.pipe-panel{background:#ffffff0d;border:1px solid #ffffff1f;border-radius:24px;padding:clamp(22px,3.5vw,36px);animation:up .45s var(--ease) both}
+.pipe-panel:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.pipe-panel h3{font-size:clamp(24px,2.6vw,30px);margin-bottom:12px}
+.pipe-panel>p{color:#d4e6e3;max-width:72ch}
+.pp-step{display:flex;align-items:center;gap:10px;color:var(--mint);font-weight:500;margin-bottom:10px}
+.pipe-facts{list-style:none;padding:0;margin:16px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
+.pipe-facts li{padding:14px 16px;border-radius:14px;background:#ffffff0f;font-size:15px;border-left:3px solid var(--acc)}
+.pipe-models{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px;margin-top:16px}
+.pipe-models div{padding:16px 18px;border-radius:16px;background:#ffffff0f;border:1px solid #ffffff1f}
+.pipe-models b{display:block;font-size:17px;margin-bottom:4px}
+.pipe-models span{font-size:15px;color:#d4e6e3}
+@media(max-width:640px){
+  .pipe-line{top:22px}
+  .pn-ic{width:44px;height:44px}
+  .pn-ic svg{width:20px;height:20px}
+  .pn-t{font-size:12.5px}
+  .pn-s{display:none}
+}
+
+/* ===== Search button + command palette (⌘K) =====
+   The palette is a native <dialog> built by main.js, so it gets focus trapping,
+   Escape-to-close and a ::backdrop for free. */
+.search-btn{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 10px 0 12px;border:0;border-radius:12px;background:#ffffff14;color:#fff;font:inherit;cursor:pointer;flex:none;margin-left:auto;transition:background .25s}
+.search-btn:hover{background:#ffffff26}
+.search-btn svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.search-btn kbd{font:600 12px/1 "Hanken Grotesk",sans-serif;padding:5px 7px;border-radius:7px;background:#ffffff1f;color:#d8e8e6}
+.head-in{gap:10px}
+/* Keep the name on one line; on mid-size screens the shortcut label goes first to make room */
+.brand{flex:none}
+.brand .nm{white-space:nowrap}
+@media(max-width:1040px){.search-btn kbd{display:none}.search-btn{padding:0;width:42px;justify-content:center}}
+#siteNav{margin-left:auto}
+#siteNav+.search-btn{margin-left:8px}
+@media(max-width:820px){
+  .search-btn,#siteNav+.search-btn{order:1;margin-left:auto;padding:0;width:42px;justify-content:center}
+  .search-btn kbd{display:none}
+  .theme-btn{margin-left:0}
+}
+.cmdk{width:min(640px,calc(100vw - 32px));max-height:min(560px,80vh);margin:12vh auto auto;padding:0;border:1px solid var(--line);border-radius:20px;background:var(--card);color:var(--ink);box-shadow:0 40px 100px -30px #000c;overflow:hidden}
+.cmdk[open]{display:flex;flex-direction:column;animation:cmdin .22s var(--ease)}
+@keyframes cmdin{from{opacity:0;transform:translateY(-8px) scale(.98)}}
+.cmdk::backdrop{background:#081e20a6;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.cmdk-in{display:flex;align-items:center;gap:12px;padding:0 20px;border-bottom:1px solid var(--line)}
+.cmdk-in svg{width:20px;height:20px;flex:none;fill:none;stroke:var(--mute);stroke-width:2;stroke-linecap:round}
+.cmdk-in input{flex:1;min-width:0;height:60px;border:0;outline:0;background:none;color:inherit;font:inherit;font-size:18px}
+.cmdk-in input::placeholder{color:var(--mute)}
+.cmdk-list{overflow-y:auto;padding:8px;flex:1}
+.cmdk-group{padding:12px 12px 6px;font-size:12.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--mute)}
+.cmdk-item{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:12px;cursor:pointer;position:relative}
+.cmdk-item svg{width:18px;height:18px;flex:none;fill:none;stroke:var(--mute);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.cmdk-item .lbl2{flex:1;min-width:0;font-weight:500}
+.cmdk-item .hint{font-size:13.5px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:45%}
+.cmdk-item[aria-selected=true]{background:var(--bg2)}
+.cmdk-item[aria-selected=true]::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:3px;border-radius:3px;background:var(--acc)}
+.cmdk-item[aria-selected=true] svg{stroke:var(--acc-ink)}
+.cmdk-empty{padding:28px 12px;text-align:center;color:var(--mute)}
+.cmdk-foot{display:flex;flex-wrap:wrap;gap:16px;padding:12px 20px;border-top:1px solid var(--line);font-size:13px;color:var(--mute)}
+.cmdk-foot kbd{font:600 12px/1 "Hanken Grotesk",sans-serif;padding:3px 6px;border-radius:6px;border:1px solid var(--line);margin-right:4px}
+@media(max-width:600px){.cmdk-foot{display:none}.cmdk-item .hint{display:none}}
+/* A project card reached from the palette (projects.html#id) briefly glows */
+.card:target{animation:glow 2s var(--ease)}
+@keyframes glow{0%,40%{box-shadow:0 0 0 3px var(--acc),0 24px 50px -28px #0d2c2e88}}
+
 /* ===== Theme toggle =====
    Sits in the header. Shows a moon in light mode and a sun in dark mode.
    Which mode is "current" depends on a saved choice (data-theme) or, if there
@@ -309,7 +397,7 @@ html.js .rv.in{opacity:1;transform:none}
   :root:not([data-theme=light]) .theme-btn .moon{display:none}
 }
 @media(max-width:820px){
-  .theme-btn{order:2;margin-left:auto}
+  .theme-btn{order:2}
   .menu-btn{order:3}
 }
 
@@ -383,6 +471,59 @@ html.js .years.in .tick{transform:none;opacity:1}
 .years.in li:nth-child(4) .tick{transition-delay:.18s}.years.in li:nth-child(5) .tick{transition-delay:.24s}
 .years.in li:nth-child(6) .tick{transition-delay:.3s}.years.in li:nth-child(7) .tick{transition-delay:.36s}
 .years.in li:nth-child(8) .tick{transition-delay:.42s}
+
+/* ===== CV page =====
+   On screen the CV looks like a sheet of paper. In print (@media print below),
+   only the sheet is printed, in black on white, sized for A4. */
+.cv-band{padding-inline:max(3vw,12px)}
+.cv-sheet{max-width:880px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:clamp(24px,5vw,64px);box-shadow:0 30px 70px -40px #0d2c2e88;font-size:15.5px;line-height:1.55}
+.cv-head{border-bottom:2px solid var(--ink);padding-bottom:16px;margin-bottom:8px}
+.cv-head h2{font-size:clamp(30px,4vw,40px);margin:0 0 10px}
+.cv-contact{display:flex;flex-wrap:wrap;gap:4px 18px;margin:0;max-width:none;font-size:14.5px;color:var(--mute)}
+.cv-contact a{color:var(--acc-ink);text-decoration:none;overflow-wrap:anywhere}
+.cv-contact a:hover{text-decoration:underline}
+.cv-sec{padding-top:22px}
+.cv-sec h3{font-family:"Hanken Grotesk",sans-serif;font-size:13.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--acc-ink);margin:0 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.cv-sec p{max-width:none}
+.cv-item{margin-bottom:14px;break-inside:avoid}
+.cv-row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 16px}
+.cv-row span{color:var(--mute);font-size:14.5px;white-space:nowrap}
+.cv-meta{color:var(--mute);font-style:italic;font-size:14.5px;margin:2px 0 4px}
+.cv-item ul{margin:4px 0 0;padding-left:20px}
+.cv-item li{margin-bottom:3px}
+.cv-more{font-size:15px}
+.cv-skills{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 18px;margin:0}
+.cv-skills dt{font-weight:600}
+.cv-skills dd{margin:0}
+@media(max-width:600px){.cv-skills{grid-template-columns:minmax(0,1fr)}.cv-skills dd{margin-bottom:8px}}
+
+@media print{
+  @page{size:A4;margin:14mm 15mm}
+  /* Hide everything except the CV sheet */
+  .progress,.site-head,.skip,.page-hero,.contact,.site-foot,.toast,.cmdk{display:none!important}
+  html,body{background:#fff!important;color:#000!important;animation:none!important}
+  :root{color-scheme:light}
+  .band.cv-band{padding:0;background:#fff}
+  .cv-sheet{max-width:none;border:0;border-radius:0;box-shadow:none;padding:0;background:#fff;color:#000}
+  .cv-head{border-color:#000}
+  .cv-head h2{font-size:22pt}
+  .cv-contact,.cv-row span,.cv-meta{color:#333;font-size:9.5pt}
+  .cv-contact a{color:#000}
+  .cv-sec{padding-top:12pt}
+  .cv-sec h3{color:#1d4f53;border-color:#999;font-size:9pt;margin-bottom:5pt;padding-bottom:3pt;break-after:avoid}
+  /* Tighter spacing in print, so the CV fits on two A4 pages */
+  .cv-sheet{font-size:9.8pt;line-height:1.32}
+  .cv-head{padding-bottom:8pt}
+  .cv-head h2{margin-bottom:4pt}
+  .cv-sec{padding-top:9pt}
+  .cv-item{margin-bottom:6pt}
+  .cv-item li{margin-bottom:1pt}
+  .cv-meta{margin:0 0 1pt}
+  .cv-sec p{margin-bottom:6pt}
+  .cv-skills{gap:2pt 12pt}
+  .cv-more{font-size:9.8pt}
+  html.js .rv{opacity:1!important;transform:none!important}
+}
 
 /* ===== 404 page ===== */
 .nf{min-height:100svh;display:flex;align-items:center}

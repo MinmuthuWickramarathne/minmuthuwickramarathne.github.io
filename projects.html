@@ -28,6 +28,17 @@
 <meta property="og:image:alt" content="Minmuthu Wickramarathne, machine learning for medical imaging">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0d2c2e">
+<!-- Lets phones "install" the site to the home screen, with its own icon -->
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<!-- Credits for the site (humans.txt) -->
+<link rel="author" href="/humans.txt">
+<!-- Speculation Rules: when a visitor hovers over (or starts tapping) a link to
+     another page on this site, Chrome fetches it in advance so the click feels
+     instant. Other browsers ignore this. -->
+<script type="speculationrules">
+  { "prefetch": [{ "where": { "href_matches": "/*" }, "eagerness": "moderate" }] }
+</script>
 <!-- Favicon: a small inline SVG "MW" badge, so no extra image file is needed -->
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23ff5a4e'/%3E%3Ctext x='16' y='21' font-family='Georgia' font-size='14' fill='white' text-anchor='middle'%3EMW%3C/text%3E%3C/svg%3E">
 <!-- Fonts: Hanken Grotesk for body text, Source Serif 4 for headings.
@@ -67,6 +78,11 @@
       <a href="about.html">About</a>
       <a class="nav-cta" href="#contact">Contact</a>
     </nav>
+    <!-- Opens the command palette (main.js). The shortcut label is set to ⌘K or Ctrl K for the visitor's OS. -->
+    <button class="search-btn" id="cmdkBtn" type="button" aria-label="Search the site" aria-haspopup="dialog">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg>
+      <kbd id="cmdkKey">⌘K</kbd>
+    </button>
     <!-- Light / dark theme switch (main.js). Shows a moon or a sun depending on the current theme. -->
     <button class="theme-btn" id="themeBtn" type="button" aria-label="Switch theme">
       <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
@@ -98,12 +114,13 @@
       <button type="button" data-f="robotics" aria-pressed="false">Robotics</button>
     </div>
     <!-- ===================== PROJECT GRID =====================
-         To add a project: copy one <article class="card">, change the text and set data-cat
+         To add a project: copy one <article class="card">, change the text, give it a unique id
+         (used by the command palette, e.g. projects.html#vision-ai) and set data-cat
          (ai, cloud, software or robotics; use a space for more than one, e.g. "cloud ai"). -->
     <div class="grid" id="projGrid">
       <!-- Featured card for the final-year project. It has no data-cat because it
            stays visible whichever filter is chosen. -->
-      <article class="card wide rv">
+      <article id="bone-scan" class="card wide rv">
         <div>
           <p class="kind">Final-year project · research</p>
           <h3>Feasibility of machine learning for nuclear bone scan analysis</h3>
@@ -111,7 +128,7 @@
         </div>
         <a class="btn solid" href="research.html">Read about it <span class="ar">→</span></a>
       </article>
-      <article class="card rv" data-cat="ai" style="--d:0">
+      <article id="vision-ai" class="card rv" data-cat="ai" style="--d:0">
         <p class="kind">Personal project</p>
         <h3>Vision AI Engine: real-time traffic detection, tracking and counting</h3>
         <p>Detects vehicles and pedestrians in video with YOLO, follows them across frames with ByteTrack or BoT-SORT, and counts them by class and direction as they cross a line at any angle. Runs from the command line or through a FastAPI web service, at about 29 FPS on a laptop CPU.</p>
@@ -119,7 +136,7 @@
         <ul class="tags"><li>Python</li><li>YOLO</li><li>ByteTrack / BoT-SORT</li><li>FastAPI</li><li>pytest</li></ul>
         <div class="foot"><a class="more" href="https://github.com/MinmuthuWickramarathne">Code on GitHub <span class="ar">→</span></a></div>
       </article>
-      <article class="card rv" data-cat="cloud" style="--d:1">
+      <article id="distributed-storage" class="card rv" data-cat="cloud" style="--d:1">
         <p class="kind">Systems Software coursework · First</p>
         <h3>Distributed cloud storage system</h3>
         <p>Files are split into 1 KB chunks, encrypted with AES-GCM and stored on two of four storage nodes running in separate Docker containers, so any one node can fail without losing data. A round-robin load balancer skips nodes that are down, and a JavaFX desktop app handles users, permissions, uploads and downloads.</p>
@@ -127,7 +144,7 @@
         <ul class="tags"><li>Java</li><li>JavaFX</li><li>Docker</li><li>TCP sockets</li><li>MySQL</li><li>SQLite</li></ul>
         <div class="foot"><a class="more" href="https://github.com/MinmuthuWickramarathne">Code on GitHub <span class="ar">→</span></a></div>
       </article>
-      <article class="card rv" data-cat="ai" style="--d:2">
+      <article id="chatbot" class="card rv" data-cat="ai" style="--d:2">
         <p class="kind">AI coursework <span class="st prog">In progress</span></p>
         <h3>AI chatbot with CNN image classification</h3>
         <p>A musical instruments assistant. It recognises what's in an uploaded image with a CNN trained from scratch, answers questions by finding the closest match using lemmatisation, TF-IDF and cosine similarity, and recommends the best set of items within the user's limits with a search algorithm.</p>
@@ -135,7 +152,7 @@
         <ul class="tags"><li>Python</li><li>CNN</li><li>NLP</li><li>Search</li></ul>
         <div class="foot"><a class="more" href="https://github.com/MinmuthuWickramarathne">Code on GitHub <span class="ar">→</span></a></div>
       </article>
-      <article class="card rv" data-cat="software" style="--d:0">
+      <article id="warehouse" class="card rv" data-cat="software" style="--d:0">
         <p class="kind">Year 2 programming coursework · extended</p>
         <h3>Warehouse inventory system</h3>
         <p>A role-based warehouse management console app in C++17. Managers handle stock, staff and orders, and employees pick and complete the orders assigned to them. Completing an order is all-or-nothing, so stock is only deducted if every line can be fulfilled, and past orders keep the price they sold at.</p>
@@ -143,7 +160,7 @@
         <ul class="tags"><li>C++17</li><li>CMake</li><li>GitHub Actions</li><li>Unit testing</li></ul>
         <div class="foot"><a class="more" href="https://github.com/MinmuthuWickramarathne/warehouse-inventory-cpp">Code on GitHub <span class="ar">→</span></a></div>
       </article>
-      <article class="card rv" data-cat="cloud ai" style="--d:1">
+      <article id="cloud-vision" class="card rv" data-cat="cloud ai" style="--d:1">
         <p class="kind">Cloud coursework <span class="st prog">In progress</span></p>
         <h3>Cloud-native computer vision monitoring system</h3>
         <p>Spring Boot microservices, including an image-upload REST service that sends CCTV snapshots to a containerised object-recognition service. Detections are stored in Azure Cosmos DB, and a separate monitoring service lets staff look up results by location.</p>
@@ -151,7 +168,7 @@
         <ul class="tags"><li>Java</li><li>Spring Boot</li><li>Docker</li><li>Azure Cosmos DB</li><li>JMeter</li></ul>
         <div class="foot"><a class="more" href="https://github.com/MinmuthuWickramarathne">Code on GitHub <span class="ar">→</span></a></div>
       </article>
-      <article class="card rv" data-cat="software cloud" style="--d:2">
+      <article id="election" class="card rv" data-cat="software cloud" style="--d:2">
         <p class="kind">Year 1 programming coursework · extended</p>
         <h3>UK Election 2024 analysis</h3>
         <p>A menu-driven command-line tool for exploring the 2024 UK general election: all 650 constituencies, the MPs elected, party votes and seats, turnout and gender representation. It draws charts in party colours and can save any result.</p>
@@ -159,7 +176,7 @@
         <ul class="tags"><li>Python</li><li>Rich</li><li>matplotlib</li><li>OOP</li><li>unittest</li></ul>
         <div class="foot"><a class="more" href="https://github.com/MinmuthuWickramarathne/uk-election-2024-analysis">Code on GitHub <span class="ar">→</span></a></div>
       </article>
-      <article class="card rv" data-cat="cloud" style="--d:0">
+      <article id="hadoop" class="card rv" data-cat="cloud" style="--d:0">
         <p class="kind">Distributed databases coursework </p>
         <h3>Big data processing with Hadoop</h3>
         <p>Configured a multi-node Hadoop cluster and loaded over 2 million one-minute household power readings into HDFS. Java MapReduce jobs group readings into consumption bands and calculate daily energy use, with a clear approach to missing values.</p>
@@ -167,7 +184,7 @@
         <ul class="tags"><li>Hadoop</li><li>HDFS</li><li>Java MapReduce</li></ul>
         <div class="foot"><a class="more" href="https://github.com/MinmuthuWickramarathne">Code on GitHub <span class="ar">→</span></a></div>
       </article>
-      <article class="card rv" data-cat="software" style="--d:1">
+      <article id="battleship" class="card rv" data-cat="software" style="--d:1">
         <p class="kind">Year 2 programming coursework · extended</p>
         <h3>Battleship</h3>
         <p>A two-player, pass-and-play Battleship game for the terminal, in C++11 with no external libraries. It has side-by-side colour boards, manual or random ship placement, hand-over screens so neither player sees the other's fleet, and accuracy stats at the end.</p>
@@ -175,7 +192,7 @@
         <ul class="tags"><li>C++11</li><li>OOP</li><li>Make</li></ul>
         <div class="foot"><a class="more" href="https://github.com/MinmuthuWickramarathne/BattleshipGame">Code on GitHub <span class="ar">→</span></a></div>
       </article>
-      <article class="card rv" data-cat="robotics" style="--d:2">
+      <article id="ros2" class="card rv" data-cat="robotics" style="--d:2">
         <p class="kind">Robotics coursework <span class="st prog">In progress</span></p>
         <h3>Robot navigation and mapping with ROS2</h3>
         <p>Navigation and collision avoidance for a simulated robot in Gazebo, plus experiments with 3D mapping frameworks used for SLAM.</p>
@@ -204,7 +221,7 @@
       <a class="btn solid" href="mailto:minmuthuhasith@gmail.com">Email me <span class="ar">→</span></a>
       <a class="btn" href="https://github.com/MinmuthuWickramarathne">GitHub</a>
       <a class="btn" href="https://www.linkedin.com/in/minmuthu-wickramarathne-88a8512bb/">LinkedIn</a>
-      <a class="btn" href="cv.pdf">CV (PDF)</a>
+      <a class="btn" href="cv.html">CV</a>
     </div>
   </div>
 </section>

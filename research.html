@@ -28,6 +28,17 @@
 <meta property="og:image:alt" content="Minmuthu Wickramarathne, machine learning for medical imaging">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0d2c2e">
+<!-- Lets phones "install" the site to the home screen, with its own icon -->
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<!-- Credits for the site (humans.txt) -->
+<link rel="author" href="/humans.txt">
+<!-- Speculation Rules: when a visitor hovers over (or starts tapping) a link to
+     another page on this site, Chrome fetches it in advance so the click feels
+     instant. Other browsers ignore this. -->
+<script type="speculationrules">
+  { "prefetch": [{ "where": { "href_matches": "/*" }, "eagerness": "moderate" }] }
+</script>
 <!-- Favicon: a small inline SVG "MW" badge, so no extra image file is needed -->
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23ff5a4e'/%3E%3Ctext x='16' y='21' font-family='Georgia' font-size='14' fill='white' text-anchor='middle'%3EMW%3C/text%3E%3C/svg%3E">
 <!-- Fonts: Hanken Grotesk for body text, Source Serif 4 for headings.
@@ -67,6 +78,11 @@
       <a href="about.html">About</a>
       <a class="nav-cta" href="#contact">Contact</a>
     </nav>
+    <!-- Opens the command palette (main.js). The shortcut label is set to ⌘K or Ctrl K for the visitor's OS. -->
+    <button class="search-btn" id="cmdkBtn" type="button" aria-label="Search the site" aria-haspopup="dialog">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg>
+      <kbd id="cmdkKey">⌘K</kbd>
+    </button>
     <!-- Light / dark theme switch (main.js). Shows a moon or a sun depending on the current theme. -->
     <button class="theme-btn" id="themeBtn" type="button" aria-label="Switch theme">
       <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
@@ -105,6 +121,104 @@
       <li><div><b>Design the evaluation <span class="st prog">In progress</span></b><span>Patient-level splits so no patient appears in both training and test data</span></div></li>
       <li><div><b>Build and compare models <span class="st prog">In progress</span></b><span>Baseline, image-only and multimodal (image + clinical) models in PyTorch</span></div></li>
     </ol>
+  </div>
+</section>
+
+<!-- ===================== INTERACTIVE PIPELINE =====================
+     The five stages of the project as tabs (role="tablist"), handled in main.js.
+     Click a stage, or use the arrow keys, to show its details below.
+     The line behind the stages fills up to the last finished stage (--upto),
+     and a small dot travels along the finished part, like data moving through.
+     To mark a stage finished: change its class from "prog" to "done",
+     update its badge text, and raise --upto by one. -->
+<section class="band dark">
+  <div class="wrap">
+    <div class="head-row rv">
+      <h2>Inside the pipeline</h2>
+      <p class="sub" style="margin:0">Select a stage to see what it involves</p>
+    </div>
+    <div class="pipe rv" style="--d:1;--upto:3">
+      <div class="pipe-track" role="tablist" aria-label="Project pipeline stages">
+        <div class="pipe-line" aria-hidden="true"><i class="pipe-fill"></i><i class="pipe-dot"></i></div>
+        <button class="pipe-node done" type="button" role="tab" id="pt-data" aria-controls="pp-data" aria-selected="true" tabindex="0">
+          <span class="pn-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="7" ry="2.8"/><path d="M5 5.5v13c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8v-13M5 12c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8"/></svg></span>
+          <span class="pn-t">Data</span>
+          <span class="pn-s">Done</span>
+        </button>
+        <button class="pipe-node done" type="button" role="tab" id="pt-views" aria-controls="pp-views" aria-selected="false" tabindex="-1">
+          <span class="pn-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3.5" width="7.5" height="17" rx="2"/><rect x="13.5" y="3.5" width="7.5" height="17" rx="2"/><circle cx="6.75" cy="7.5" r="1.4"/><circle cx="17.25" cy="7.5" r="1.4"/></svg></span>
+          <span class="pn-t">Views</span>
+          <span class="pn-s">Done</span>
+        </button>
+        <button class="pipe-node done" type="button" role="tab" id="pt-targets" aria-controls="pp-targets" aria-selected="false" tabindex="-1">
+          <span class="pn-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1"/></svg></span>
+          <span class="pn-t">Targets</span>
+          <span class="pn-s">Done</span>
+        </button>
+        <button class="pipe-node prog" type="button" role="tab" id="pt-eval" aria-controls="pp-eval" aria-selected="false" tabindex="-1">
+          <span class="pn-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2.8h6V4M8.5 13l2.5 2.5L16 10.5"/></svg></span>
+          <span class="pn-t">Evaluation</span>
+          <span class="pn-s">In progress</span>
+        </button>
+        <button class="pipe-node prog" type="button" role="tab" id="pt-models" aria-controls="pp-models" aria-selected="false" tabindex="-1">
+          <span class="pn-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="5" cy="6" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="19" cy="18" r="2"/><path d="M6.8 7l3.4 3.8M6.8 17l3.4-3.8M13.8 10.8L17.2 7M13.8 13.2l3.4 3.8"/></svg></span>
+          <span class="pn-t">Models</span>
+          <span class="pn-s">In progress</span>
+        </button>
+      </div>
+      <div class="pipe-panels">
+        <div class="pipe-panel" role="tabpanel" id="pp-data" aria-labelledby="pt-data" tabindex="0">
+          <p class="pp-step">Stage 1 of 5 <span class="st done">Done</span></p>
+          <h3>Clean and link the data</h3>
+          <p>Bone scans and clinical information from 50 patients. Before any modelling, every record was checked and each patient was matched to the right scan, because one mismatch silently poisons everything after it.</p>
+          <ul class="pipe-facts">
+            <li>50 patients: small and imbalanced, typical of real clinical data</li>
+            <li>Records validated and linked one-to-one with their scans</li>
+            <li>No patient images or data are shown on this site</li>
+          </ul>
+        </div>
+        <div class="pipe-panel" role="tabpanel" id="pp-views" aria-labelledby="pt-views" tabindex="0" hidden>
+          <p class="pp-step">Stage 2 of 5 <span class="st done">Done</span></p>
+          <h3>Prepare the scans</h3>
+          <p>Each whole-body bone scan contains two views of the patient. These were split into separate anterior (front) and posterior (back) images so models can use each view on its own or together.</p>
+          <ul class="pipe-facts">
+            <li>Anterior and posterior views separated</li>
+            <li>A consistent image format for every patient</li>
+            <li>Ready to be used by both image-only and multimodal models</li>
+          </ul>
+        </div>
+        <div class="pipe-panel" role="tabpanel" id="pp-targets" aria-labelledby="pt-targets" tabindex="0" hidden>
+          <p class="pp-step">Stage 3 of 5 <span class="st done">Done</span></p>
+          <h3>Define what to predict</h3>
+          <p>Lesions were recorded across 40 specific locations, but most locations appear only a handful of times. Working with my supervisor, I grouped them into body regions so the targets are learnable from 50 patients.</p>
+          <ul class="pipe-facts">
+            <li>40 sparse lesion locations grouped into body regions</li>
+            <li>Targets include the number of lesions and the regions involved</li>
+            <li>Chosen so each target has enough examples to learn from</li>
+          </ul>
+        </div>
+        <div class="pipe-panel" role="tabpanel" id="pp-eval" aria-labelledby="pt-eval" tabindex="0" hidden>
+          <p class="pp-step">Stage 4 of 5 <span class="st prog">In progress</span></p>
+          <h3>Design a fair evaluation</h3>
+          <p>With so few patients, a careless split could put the same patient in both training and test data and make results look far better than they are. Every split is made at the patient level.</p>
+          <ul class="pipe-facts">
+            <li>Patient-level splits, so test patients are genuinely unseen</li>
+            <li>Metrics suited to imbalanced classes, not just accuracy</li>
+            <li>The goal is results that are reliable and would generalise</li>
+          </ul>
+        </div>
+        <div class="pipe-panel" role="tabpanel" id="pp-models" aria-labelledby="pt-models" tabindex="0" hidden>
+          <p class="pp-step">Stage 5 of 5 <span class="st prog">In progress</span></p>
+          <h3>Build and compare models</h3>
+          <p>Three models of increasing complexity, all in PyTorch, so each added piece has to earn its place. If the multimodal model can't beat a simple baseline, that is a useful finding too.</p>
+          <div class="pipe-models">
+            <div><b>Baseline</b><span>A simple reference point that every other model has to beat.</span></div>
+            <div><b>Image-only</b><span>Learns from the anterior and posterior scan images alone.</span></div>
+            <div><b>Multimodal</b><span>Combines the scan images with patient clinical information.</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -164,7 +278,7 @@
       <a class="btn solid" href="mailto:minmuthuhasith@gmail.com">Email me <span class="ar">→</span></a>
       <a class="btn" href="https://github.com/MinmuthuWickramarathne">GitHub</a>
       <a class="btn" href="https://www.linkedin.com/in/minmuthu-wickramarathne-88a8512bb/">LinkedIn</a>
-      <a class="btn" href="cv.pdf">CV (PDF)</a>
+      <a class="btn" href="cv.html">CV</a>
     </div>
   </div>
 </section>

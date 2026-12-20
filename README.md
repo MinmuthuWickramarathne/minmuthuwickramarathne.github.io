@@ -15,11 +15,11 @@ I built this site from scratch with plain **HTML, CSS and JavaScript**. It uses 
 | Page | What's on it |
 |------|--------------|
 | `index.html` | Home page: intro, animated bone-scan illustration, key numbers, research preview and selected projects |
-| `research.html` | My final-year project: *Feasibility of machine learning for nuclear bone scan analysis* |
+| `research.html` | My final-year project: *Feasibility of machine learning for nuclear bone scan analysis*, with an interactive walk-through of the pipeline |
 | `projects.html` | All my projects, with filters for AI and vision, cloud and data, and robotics |
 | `about.html` | Bio, education, academic results, skills and interests |
 | `404.html` | Custom "page not found" page, used automatically by GitHub Pages |
-| `cv.pdf` | My CV |
+| `cv.html` | My CV as a web page, styled to print cleanly on two A4 pages (Print → Save as PDF) |
 
 ### Features
 
@@ -30,6 +30,13 @@ I built this site from scratch with plain **HTML, CSS and JavaScript**. It uses 
 - **Academic results.** The About page lists Year 1 and Year 2 module results as cards, with ticks that animate in and the standout results highlighted. It's plain HTML and CSS.
 - **Link previews.** Open Graph tags and a 1200×630 preview image (`assets/og-image.png`, made from `assets/og-image.svg`) give a proper card when the site is shared on LinkedIn, WhatsApp and similar apps.
 - **Copy email button** with a small accessible toast message.
+- **Command palette.** Press <kbd>⌘K</kbd> / <kbd>Ctrl K</kbd> (or <kbd>/</kbd>) on any page to search pages, projects and actions, then use the arrow keys and Enter. It's built on the native `<dialog>` element and follows the ARIA combobox pattern.
+- **Interactive pipeline.** The Research page has a five-stage diagram of the project pipeline. Each stage is a tab (WAI-ARIA tabs pattern, with arrow-key support) that shows what that stage involves.
+- **Printable CV.** `cv.html` has its own print stylesheet (`@media print`, `@page`), so printing it gives a clean black-on-white CV without the header, footer or buttons. There's no separate PDF to keep in sync.
+- **Works offline.** A service worker (`sw.js`) saves the site the first time it's visited. It uses "network first", so visitors always get the latest version when online and the saved copy only when the connection drops. A web app manifest and icons let phones add the site to the home screen.
+- **Instant page loads.** Speculation Rules tell Chrome to prefetch a page when the visitor hovers over its link, so clicks feel instant.
+- **Structured data.** A JSON-LD `Person` block on the home page tells search engines who the site is about, with links to my GitHub and LinkedIn.
+- **Small extras.** A `humans.txt` file credits the site, and there's a short message in the browser console for anyone who looks under the hood.
 - **Animated SVG illustration.** The home page shows a hand-drawn "bone scan" with a scanning line, pulsing hot spots and detection boxes, animated with CSS only. It's an illustration, not real patient data.
 - **Scroll animations.** Sections fade in as they come into view, using the `IntersectionObserver` API, and the stats count up.
 - **Project filters.** A small piece of JavaScript shows or hides project cards by category.
@@ -47,17 +54,23 @@ I built this site from scratch with plain **HTML, CSS and JavaScript**. It uses 
 ├── projects.html     # Projects with filters
 ├── about.html        # About me, education and skills
 ├── 404.html          # "Page not found" page
-├── cv.pdf            # Downloadable CV
+├── cv.html           # Printable CV
+├── sw.js             # Service worker (offline support)
+├── manifest.webmanifest  # Name, colours and icons for "Add to home screen"
+├── humans.txt        # Credits for the site
 ├── sitemap.xml       # Page list for search engines (submitted to Google Search Console)
 ├── robots.txt        # Lets crawlers index the site and points them to the sitemap
 ├── assets/
 │   ├── photo.webp    # About page portrait (720×720, metadata removed)
 │   ├── og-image.png  # Link-preview image (1200×630)
-│   └── og-image.svg  # Editable source for the preview image
+│   ├── og-image.svg  # Editable source for the preview image
+│   ├── icon.svg      # Editable source for the app icons
+│   └── icon-192.png, icon-512.png, apple-touch-icon.png
 ├── css/
 │   └── style.css     # All styles (one shared stylesheet)
 ├── js/
-│   └── main.js       # Menu, scroll effects, counters, filters, theme, spotlight, copy
+│   └── main.js       # Menu, scroll effects, counters, filters, theme, spotlight, copy,
+│                     # pipeline tabs, command palette, service worker
 └── README.md
 ```
 
@@ -93,6 +106,10 @@ git push
 - **Add a project:** in `projects.html`, copy an existing `<article class="card">` block, edit the text and set `data-cat` to `ai`, `cloud` or `robotics`. Use a space to give it more than one category, for example `"cloud ai"`.
 - **Update research progress:** in `research.html`, change the badge on a step from `<span class="st prog">In progress</span>` to `<span class="st done">Done</span>`.
 - **Change colours:** edit the variables at the top of `css/style.css`.
+- **Update the CV:** edit the text in `cv.html`. Print the page to check it still fits on two A4 pages.
+- **Add a project to the search palette:** add a line to the `ITEMS` list in `js/main.js` (section 10), and give the project card a matching `id`.
+- **Move a pipeline stage forward:** in `research.html`, change the stage button's class from `prog` to `done`, update its label, and raise `--upto` on the `.pipe` element.
+- **After a big change:** bump `VERSION` in `sw.js` so returning visitors drop their old saved copy.
 - **Update the preview image:** edit `assets/og-image.svg`, then export it as a PNG with `rsvg-convert -w 1200 -h 630 assets/og-image.svg -o assets/og-image.png`.
 
 ---

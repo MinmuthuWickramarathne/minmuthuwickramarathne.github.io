@@ -1,0 +1,16 @@
+/* humans.txt - the people and tools behind this site (humanstxt.org) */
+
+/* TEAM */
+Developer and author: Minmuthu Wickramarathne
+Role: Final-year BSc Computer Science (AI) student, Nottingham Trent University
+Location: Nottingham, UK
+GitHub: https://github.com/MinmuthuWickramarathne
+
+/* SITE */
+Last update: 2026/12/20
+Language: English (UK)
+Standards: HTML, CSS, JavaScript (no frameworks, no build step)
+Components: View Transitions API, Speculation Rules, Service Worker, native <dialog>
+Fonts: Hanken Grotesk, Source Serif 4 (Google Fonts)
+Hosting: GitHub Pages
+Source: https://github.com/MinmuthuWickramarathne/minmuthuwickramarathne.github.io
