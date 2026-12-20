@@ -140,6 +140,22 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset
 .home-hero h1{margin:4px 0 20px;font-size:clamp(40px,5.2vw,70px)}
 @media(max-width:860px){.home-hero .wrap{grid-template-columns:minmax(0,1fr)}.home-hero{min-height:0}}
 
+/* About hero: text beside a portrait photo.
+   The photo sits in a rounded frame with a thin coral ring offset behind it,
+   and lifts slightly on hover. On phones it stacks above the text. */
+.about-hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:clamp(28px,5vw,72px);align-items:center}
+.portrait{position:relative;margin:0;justify-self:end;width:100%;max-width:340px;animation:up 1s .15s var(--ease) both}
+.portrait::before{content:"";position:absolute;inset:0;border-radius:32px;border:2px solid var(--acc);transform:translate(14px,14px);opacity:.7;transition:transform .5s var(--ease)}
+.portrait img{position:relative;display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:32px;box-shadow:0 40px 80px -30px #000c;transition:transform .5s var(--ease)}
+.portrait:hover img{transform:translate(-4px,-4px)}
+.portrait:hover::before{transform:translate(18px,18px)}
+@media(max-width:760px){
+  .about-hero{grid-template-columns:minmax(0,1fr)}
+  .portrait{order:-1;justify-self:start;max-width:180px}
+  .portrait::before{transform:translate(8px,8px);border-radius:24px}
+  .portrait img{border-radius:24px}
+}
+
 /* Animated scan (home page SVG)
    .sweep = moving scan line, .ring = pulsing circles,
    .box = detection boxes drawn in, .lbl = labels fading in.

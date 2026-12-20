@@ -75,13 +75,20 @@
 </header>
 <main id="main">
 
-<!-- ===================== HERO ===================== -->
+<!-- ===================== HERO =====================
+     Text on the left, photo on the right (stacks on phones). -->
 <section class="page-hero band">
-  <div class="wrap hero-in">
-    <p class="sub">About</p>
-    <h1>Hi, I'm Minmuthu</h1>
-    <p class="lede">A computer science student from Sri Lanka, now in Nottingham, who wants to spend his career building AI that helps patients.</p>
-    <div class="btns"><a class="btn solid" href="cv.pdf">Download my CV <span class="ar">→</span></a></div>
+  <div class="wrap about-hero">
+    <div class="hero-in">
+      <p class="sub">About</p>
+      <h1>Hi, I'm Minmuthu</h1>
+      <p class="lede">A computer science student from Sri Lanka, now in Nottingham, who wants to spend his career building AI that helps patients.</p>
+      <div class="btns"><a class="btn solid" href="cv.pdf">Download my CV <span class="ar">→</span></a></div>
+    </div>
+    <!-- width/height stop the layout jumping while the image loads; WebP keeps it small (~33 KB) -->
+    <figure class="portrait">
+      <img src="assets/photo.webp" width="720" height="720" alt="Minmuthu Wickramarathne smiling outdoors" fetchpriority="high">
+    </figure>
   </div>
 </section>
 
