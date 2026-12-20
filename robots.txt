@@ -1,0 +1,6 @@
+# robots.txt - tells search engine crawlers what they may index.
+# Everything on this site is public, so all pages are allowed.
+User-agent: *
+Allow: /
+
+Sitemap: https://minmuthuwickramarathne.github.io/sitemap.xml

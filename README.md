@@ -48,6 +48,8 @@ I built this site from scratch with plain **HTML, CSS and JavaScript**. It uses 
 ├── about.html        # About me, education and skills
 ├── 404.html          # "Page not found" page
 ├── cv.pdf            # Downloadable CV
+├── sitemap.xml       # Page list for search engines (submitted to Google Search Console)
+├── robots.txt        # Lets crawlers index the site and points them to the sitemap
 ├── assets/
 │   ├── og-image.png  # Link-preview image (1200×630)
 │   └── og-image.svg  # Editable source for the preview image
