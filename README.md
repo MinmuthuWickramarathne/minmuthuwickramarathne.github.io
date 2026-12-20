@@ -17,7 +17,7 @@ I built this site from scratch with plain **HTML, CSS and JavaScript**. It uses 
 | `index.html` | Home page: intro, animated bone-scan illustration, key numbers, research preview and selected projects |
 | `research.html` | My final-year project: *Feasibility of machine learning for nuclear bone scan analysis* |
 | `projects.html` | All my projects, with filters for AI and vision, cloud and data, and robotics |
-| `about.html` | Bio, education, Year 2 module results, skills and interests |
+| `about.html` | Bio, education, academic results, skills and interests |
 | `404.html` | Custom "page not found" page, used automatically by GitHub Pages |
 | `cv.pdf` | My CV |
 
@@ -27,7 +27,7 @@ I built this site from scratch with plain **HTML, CSS and JavaScript**. It uses 
 - **Light and dark mode.** The site follows the visitor's system theme using CSS `light-dark()` and custom properties. A toggle in the header lets visitors override it, and the choice is saved in `localStorage`. A small inline script applies the saved theme before the page is drawn, so it never flashes the wrong colours.
 - **Smooth transitions.** The site uses the View Transitions API to crossfade between pages while the header stays in place. Switching theme reveals the new colours in a circle that grows from the toggle button. Browsers without support just skip the effect.
 - **Card spotlight.** A soft glow follows the cursor across project cards. It's driven by CSS variables updated on `pointermove`, and only on devices with a mouse or trackpad.
-- **Module results meter.** The About page shows each Year 2 result as a four-step meter for NTU's First-Class bands. It's plain HTML and CSS, animated when it scrolls into view.
+- **Academic results.** The About page lists Year 1 and Year 2 module results as cards, with ticks that animate in and the standout results highlighted. It's plain HTML and CSS.
 - **Link previews.** Open Graph tags and a 1200×630 preview image (`assets/og-image.png`, made from `assets/og-image.svg`) give a proper card when the site is shared on LinkedIn, WhatsApp and similar apps.
 - **Copy email button** with a small accessible toast message.
 - **Animated SVG illustration.** The home page shows a hand-drawn "bone scan" with a scanning line, pulsing hot spots and detection boxes, animated with CSS only. It's an illustration, not real patient data.

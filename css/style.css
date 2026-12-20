@@ -334,28 +334,36 @@ html.js .rv.in{opacity:1;transform:none}
 .toast{position:fixed;left:50%;bottom:24px;z-index:60;padding:12px 18px;border-radius:12px;background:var(--ink);color:var(--bg);font-weight:600;font-size:15px;box-shadow:0 18px 40px -16px #0008;transform:translate(-50%,140%);opacity:0;transition:transform .4s var(--ease),opacity .4s;pointer-events:none}
 .toast.show{transform:translate(-50%,0);opacity:1}
 
-/* ===== Module results (about page) =====
-   Each row has a 4-step meter for NTU's First-Class bands:
-   Low, Mid, High and Exceptional. --lvl (1-4) says how many steps are filled,
-   and the fill animates in when the list scrolls into view. */
-.results{list-style:none;margin:0;padding:0;display:grid;gap:4px}
-.results li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 20px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
-.results li:first-child{border-top:2px solid var(--ink)}
-.results .mod{font-weight:600}
-.results .mod small{display:block;font-weight:400;color:var(--mute);font-size:14px;margin-top:2px}
-.results .grade{font-size:14px;font-weight:600;color:var(--acc-ink);text-align:right;white-space:nowrap}
-.meter{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;height:8px}
-.meter i{border-radius:4px;background:var(--line);position:relative;overflow:hidden}
-.meter i::after{content:"";position:absolute;inset:0;background:var(--acc);transform:scaleX(0);transform-origin:left;transition:transform .5s var(--ease)}
-.meter i:nth-child(2)::after{transition-delay:.12s}.meter i:nth-child(3)::after{transition-delay:.24s}.meter i:nth-child(4)::after{transition-delay:.36s}
-.in .meter[data-lvl="1"] i:nth-child(-n+1)::after,
-.in .meter[data-lvl="2"] i:nth-child(-n+2)::after,
-.in .meter[data-lvl="3"] i:nth-child(-n+3)::after,
-.in .meter[data-lvl="4"] i::after,
-html:not(.js) .meter i::after{transform:none}
-html:not(.js) .meter[data-lvl="1"] i:nth-child(n+2)::after,html:not(.js) .meter[data-lvl="2"] i:nth-child(n+3)::after,html:not(.js) .meter[data-lvl="3"] i:nth-child(4)::after{transform:scaleX(0)}
-/* Band names line up under the four steps of the meter */
-.legend{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;font-size:13px;color:var(--mute);margin-top:12px}
+/* ===== Academic results (about page) =====
+   Each year is a card with a list of modules. Every row gets a tick;
+   ".star" rows (High or Exceptional First results) get a filled accent tick
+   and an accent grade label so the standout results catch the eye. */
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:28px}
+.kpis div{border-top:2px solid var(--ink);padding-top:14px}
+.kpis b{display:block;font-family:"Source Serif 4",Georgia,serif;font-size:clamp(36px,4vw,52px);line-height:1;color:var(--acc-ink);font-weight:600}
+.kpis span{display:block;margin-top:8px;color:var(--mute);font-size:15px}
+.years{display:grid;gap:20px}
+.year{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(20px,3vw,28px)}
+.year-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+.year-head h3{margin:0;font-size:24px}
+.year-head h3 span{font-family:"Hanken Grotesk",sans-serif;font-size:15px;font-weight:500;color:var(--mute);margin-left:6px}
+.pill{font-size:13.5px;font-weight:600;padding:5px 12px;border-radius:999px;background:light-dark(var(--deep),#24575b);color:#fff}
+.results{list-style:none;margin:0;padding:0}
+.results li{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:14px;align-items:start;padding:13px 0;border-top:1px solid var(--line)}
+.results li:first-child{border-top:0}
+/* Every First gets a filled teal tick; standout results (".star") get coral */
+.tick{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:light-dark(var(--deep2),#24575b);color:#fff}
+.tick svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.star .tick{background:var(--acc)}
+.results .mod{font-weight:600;padding-top:3px}
+.results .mod small{display:block;font-weight:500;color:var(--acc-ink);font-size:14px;margin-top:2px}
+.results .grade{font-size:14px;font-weight:600;padding-top:5px;white-space:nowrap;color:var(--ink)}
+/* Ticks pop in one after another when the card scrolls into view */
+html.js .years .tick{transform:scale(.4);opacity:0;transition:transform .45s var(--ease),opacity .45s}
+html.js .years.in .tick{transform:none;opacity:1}
+.years.in li:nth-child(2) .tick{transition-delay:.06s}.years.in li:nth-child(3) .tick{transition-delay:.12s}
+.years.in li:nth-child(4) .tick{transition-delay:.18s}.years.in li:nth-child(5) .tick{transition-delay:.24s}
+.years.in li:nth-child(6) .tick{transition-delay:.3s}
 
 /* ===== 404 page ===== */
 .nf{min-height:100svh;display:flex;align-items:center}
