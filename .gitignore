@@ -1,5 +1,11 @@
 # Old CV PDF: replaced by cv.html, kept locally only
 cv.pdf
 
+# Email signature to copy into Gmail / Outlook: for me, not part of the site
+email-signature.html
+
+# Local tool settings
+.claude/
+
 # macOS
 .DS_Store

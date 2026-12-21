@@ -11,7 +11,7 @@
  *   Tokens, Base, Buttons, Header, Page hero, Bone scan viewer, Reveal,
  *   Stats, Cards, Feature, Steps, Info boxes, Pills, Filters,
  *   Timeline, Skills, Glance list, Callout, Contact + footer, Pipeline,
- *   Command palette, Leakage demo, Animated borders, Scroll-driven progress,
+ *   Command palette, Message composer, Leakage demo, Animated borders, Scroll-driven progress,
  *   Live footer, CV page, 404 page, Reduced motion
  */
 
@@ -72,6 +72,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset
 
 /* ===== Buttons and links ===== */
 .btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;font-weight:600;text-decoration:none;border:2px solid currentColor;transition:transform .25s var(--ease),box-shadow .25s,background .25s,color .25s}
+button.btn{background:none;font:inherit;font-weight:600;cursor:pointer} /* real <button>s: undo the browser's default look */
 .btn:hover{transform:translateY(-2px)}
 .btn.solid{background:var(--acc);border-color:var(--acc);color:#fff;box-shadow:0 10px 30px -10px #ff5a4eaa}
 .btn.solid:hover{box-shadow:0 16px 36px -10px #ff5a4ecc}
@@ -85,7 +86,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset
 /* Fixed header: transparent at the top, solid once .scrolled is added by main.js */
 .site-head{position:fixed;inset:0 0 auto;z-index:20;height:var(--head);color:#fff;transition:background .3s,box-shadow .3s}
 .site-head.scrolled{background:#0d2c2ee6;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 1px 0 #ffffff18}
-.head-in{height:100%;display:flex;align-items:center;justify-content:space-between;gap:16px;padding-inline:max(5vw,16px);max-width:1340px;margin:0 auto}
+.head-in{height:100%;display:flex;align-items:center;justify-content:space-between;gap:16px;padding-inline:max(5vw,16px,calc((100% - 1240px)/2))} /* lines up with .wrap below */
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:600}
 .mark{display:grid;place-items:center;width:38px;height:38px;border-radius:11px;background:var(--acc);font-family:"Source Serif 4",Georgia,serif;font-size:17px;transition:transform .4s var(--ease)}
 .brand:hover .mark{transform:rotate(-8deg) scale(1.06)}
@@ -106,9 +107,10 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset
 .menu-btn[aria-expanded=true] span:last-child{transform:translateY(-4px) rotate(-45deg)}
 /* Reading progress bar; main.js sets its scaleX */
 .progress{position:fixed;top:0;left:0;height:3px;width:100%;background:var(--acc);transform-origin:left;transform:scaleX(0);z-index:30}
+/* Small laptops and tablets: drop the name so the links have room */
+@media(max-width:1000px){.brand .nm{display:none}}
 /* Mobile: hide the nav links and show them in a drop-down panel instead */
 @media(max-width:820px){
-  .brand .nm{display:none}
   .menu-btn{display:block}
   #siteNav{position:fixed;top:var(--head);left:0;right:0;flex-direction:column;align-items:stretch;gap:0;padding:8px max(5vw,16px) 20px;background:#0d2c2ef7;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transform:translateY(-8px);opacity:0;visibility:hidden;transition:opacity .25s,transform .25s var(--ease),visibility .25s}
   #siteNav.open{opacity:1;transform:none;visibility:visible}
@@ -417,6 +419,32 @@ html.js .rv.in{opacity:1;transform:none}
 .cmdk-foot{display:flex;flex-wrap:wrap;gap:16px;padding:12px 20px;border-top:1px solid var(--line);font-size:13px;color:var(--mute)}
 .cmdk-foot kbd{font:600 12px/1 "Hanken Grotesk",sans-serif;padding:3px 6px;border-radius:6px;border:1px solid var(--line);margin-right:4px}
 @media(max-width:600px){.cmdk-foot{display:none}.cmdk-item .hint{display:none}}
+/* ===== Message composer (main.js, section 15) =====
+   A native <dialog>. Inputs are 16px or larger so iPhones don't zoom in on focus. */
+.compose{width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 24px);margin:auto;padding:0;border:1px solid var(--line);border-radius:22px;background:var(--card);color:var(--ink);box-shadow:0 40px 100px -30px #000c;overflow-y:auto;overscroll-behavior:contain}
+.compose[open]{animation:cmdin .22s var(--ease)}
+.compose::backdrop{background:#081e20a6;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.compose form{display:grid;padding:clamp(20px,4vw,32px)}
+.cp-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.cp-head h2{font-size:clamp(26px,4vw,32px);margin:0}
+.cp-x{display:grid;place-items:center;width:44px;height:44px;margin-right:-10px;flex:none;border:0;border-radius:12px;background:none;color:var(--mute);cursor:pointer;transition:background .25s,color .25s}
+.cp-x:hover{background:var(--bg2);color:var(--ink)}
+.cp-x svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.cp-lead{color:var(--mute);margin:6px 0 8px}
+.compose label{font-weight:600;margin:12px 0 6px}
+.compose label span{font-weight:400;color:var(--mute)}
+.compose :is(input,select,textarea){width:100%;min-height:48px;padding:11px 14px;border:1.5px solid light-dark(#8a9a98,#4d686b);border-radius:12px;background:var(--bg);color:var(--ink);font:inherit}
+.compose textarea{resize:vertical;line-height:1.5}
+.compose :is(input,select,textarea):focus-visible{outline:3px solid var(--acc);outline-offset:1px;border-color:transparent}
+.compose [aria-invalid=true]{border-color:var(--acc-ink)}
+.cp-status{min-height:1.6em;margin:8px 0 10px;font-size:15px;color:var(--acc-ink)}
+.cp-send{display:flex;flex-wrap:wrap;gap:10px}
+.cp-send .btn{cursor:pointer;font:inherit;font-weight:600;padding:0 18px}
+.cp-send .btn:not(.solid){background:none;color:var(--ink);border-color:var(--line)}
+.cp-send .btn:not(.solid):hover{border-color:var(--acc)}
+.cp-send .solid{flex:1 0 auto;justify-content:center}
+@media(max-width:600px){.cp-send .solid{flex-basis:100%}.cp-send .btn:not(.solid){flex:1;justify-content:center}}
+
 /* A project card reached from the palette (projects.html#id) briefly glows */
 .card:target{animation:glow 2s var(--ease)}
 @keyframes glow{0%,40%{box-shadow:0 0 0 3px var(--acc),0 24px 50px -28px #0d2c2e88}}
@@ -603,7 +631,7 @@ html.js .years.in .tick{transform:none;opacity:1}
 @media print{
   @page{size:A4;margin:14mm 15mm}
   /* Hide everything except the CV sheet */
-  .progress,.site-head,.skip,.page-hero,.contact,.site-foot,.toast,.cmdk{display:none!important}
+  .progress,.site-head,.skip,.page-hero,.contact,.site-foot,.toast,.cmdk,.compose{display:none!important}
   html,body{background:#fff!important;color:#000!important;animation:none!important}
   :root{color-scheme:light}
   .band.cv-band{padding:0;background:#fff}

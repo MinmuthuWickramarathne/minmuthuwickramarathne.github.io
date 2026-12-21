@@ -20,10 +20,10 @@
 <meta property="og:title" content="CV | Minmuthu Wickramarathne">
 <meta property="og:description" content="CV of Minmuthu Wickramarathne: research, education, projects, skills and experience.">
 <meta property="og:url" content="https://minmuthuwickramarathne.github.io/cv.html">
-<meta property="og:image" content="https://minmuthuwickramarathne.github.io/assets/og-image.png">
+<meta property="og:image" content="https://minmuthuwickramarathne.github.io/assets/og-image.png?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Minmuthu Wickramarathne, machine learning for medical imaging">
+<meta property="og:image:alt" content="Minmuthu Wickramarathne, machine learning for medical imaging, beside a simulated bone scan">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0d2c2e">
 <!-- Lets phones "install" the site to the home screen, with its own icon -->
@@ -74,6 +74,7 @@
       <a href="research.html">Research</a>
       <a href="projects.html">Projects</a>
       <a href="about.html">About</a>
+      <a href="cv.html" aria-current="page">CV</a>
       <a class="nav-cta" href="#contact">Contact</a>
     </nav>
     <!-- Opens the command palette (main.js). The shortcut label is set to ⌘K or Ctrl K for the visitor's OS. -->
@@ -95,11 +96,11 @@
   <div class="wrap hero-in">
     <p class="sub">CV</p>
     <h1>Curriculum vitae</h1>
-    <p class="lede">The same information as the rest of the site, in a format that prints neatly on A4.</p>
+    <p class="lede">Two pages of A4. Read it here, open the PDF, or print it.</p>
     <div class="btns">
-      <!-- window.print() opens the print dialog; "Save as PDF" there gives a clean PDF copy -->
-      <button class="btn solid" type="button" onclick="window.print()">Print or save as PDF <span class="ar">→</span></button>
-      <a class="btn" href="#contact">Get in touch</a>
+      <!-- The PDF is made from this page by tools/build.sh, so the two always match -->
+      <a class="btn solid" href="assets/Minmuthu-Wickramarathne-CV.pdf">Open the PDF <span class="ar">→</span></a>
+      <button class="btn" type="button" onclick="window.print()">Print</button>
     </div>
   </div>
 </section>
@@ -117,7 +118,7 @@
         <a href="mailto:minmuthuhasith@gmail.com">minmuthuhasith@gmail.com</a>
         <a href="https://minmuthuwickramarathne.github.io/">minmuthuwickramarathne.github.io</a>
         <a href="https://github.com/MinmuthuWickramarathne">github.com/MinmuthuWickramarathne</a>
-        <a href="https://www.linkedin.com/in/minmuthu-wickramarathne-88a8512bb/">LinkedIn</a>
+        <a href="https://www.linkedin.com/in/minmuthu-wickramarathne-88a8512bb/">linkedin.com/in/minmuthu-wickramarathne-88a8512bb</a>
       </p>
     </header>
 
@@ -255,10 +256,11 @@
       </div>
     </div>
     <div class="btns rv" style="--d:2">
-      <a class="btn solid" href="mailto:minmuthuhasith@gmail.com">Email me <span class="ar">→</span></a>
+      <!-- data-compose opens the message composer (main.js, section 15). Without JavaScript it's a normal email link. -->
+      <a class="btn solid" href="mailto:minmuthuhasith@gmail.com" data-compose>Write me a message <span class="ar">→</span></a>
+      <a class="btn" href="assets/Minmuthu-Wickramarathne-CV.pdf">CV (PDF)</a>
       <a class="btn" href="https://github.com/MinmuthuWickramarathne">GitHub</a>
       <a class="btn" href="https://www.linkedin.com/in/minmuthu-wickramarathne-88a8512bb/">LinkedIn</a>
-      <button class="btn" type="button" onclick="window.print()">Print CV</button>
     </div>
   </div>
 </section>
@@ -266,7 +268,7 @@
 <footer class="site-foot">
   <div class="wrap">
     <span>© 2026 Minmuthu Wickramarathne · Nottingham, UK</span>
-    <nav aria-label="Footer"><a href="index.html">Home</a><a href="research.html">Research</a><a href="projects.html">Projects</a><a href="about.html">About</a></nav>
+    <nav aria-label="Footer"><a href="index.html">Home</a><a href="research.html">Research</a><a href="projects.html">Projects</a><a href="about.html">About</a><a href="cv.html">CV</a><a href="https://www.linkedin.com/in/minmuthu-wickramarathne-88a8512bb/">LinkedIn</a><a href="https://github.com/MinmuthuWickramarathne">GitHub</a></nav>
   </div>
 </footer>
 <!-- Small pop-up message, e.g. "Email address copied". role="status" means screen readers announce it. -->

@@ -88,7 +88,9 @@ void main(){
       gl.viewport(0, 0, cv.width, cv.height);
       gl.uniform2f(uR, cv.width, cv.height);
     };
-    new ResizeObserver(resize).observe(hero);
+    // Resizing clears a canvas. When the background is a still frame (reduced motion
+    // or a slow device) nothing else would redraw it, so draw one new frame.
+    new ResizeObserver(() => { resize(); if (still) start(); }).observe(hero);
     resize();
 
     // Pointer glow eases towards the pointer instead of snapping to it.

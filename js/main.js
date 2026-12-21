@@ -17,6 +17,7 @@
  *  12. A short message in the developer console
  *  13. Data-leakage demo (research.html)
  *  14. "Last updated" commit info in the footer, from the GitHub API
+ *  15. Message composer (every "Write me a message" / "Ask about this project" link)
  *
  * Plain JavaScript, no libraries. Everything is wrapped in a block { ... }
  * so these variables don't leak into the global scope.
@@ -237,7 +238,8 @@
     { g: 'Pages', i: 'page', t: 'Research', k: 'final year project bone scan nuclear medicine pipeline', href: '/research.html' },
     { g: 'Pages', i: 'page', t: 'Projects', k: 'portfolio work code', href: '/projects.html' },
     { g: 'Pages', i: 'page', t: 'About', k: 'bio education skills interests photo', href: '/about.html' },
-    { g: 'Pages', i: 'page', t: 'CV', k: 'resume curriculum vitae print pdf', href: '/cv.html' },
+    { g: 'Pages', i: 'page', t: 'CV', k: 'resume curriculum vitae print', href: '/cv.html' },
+    { g: 'Pages', i: 'page', t: 'CV (PDF)', k: 'resume curriculum vitae download', href: '/assets/Minmuthu-Wickramarathne-CV.pdf' },
     { g: 'Pages', i: 'page', t: 'Academic results', h: 'About', k: 'grades modules first class transcript year 1 year 2', href: '/about.html#results' },
     { g: 'Pages', i: 'page', t: 'Contact', k: 'email get in touch phd', href: contactHref },
     { g: 'Projects', i: 'project', t: 'Bone scan analysis', h: 'Final-year project', k: 'nuclear medicine pytorch multimodal research', href: '/projects.html#bone-scan' },
@@ -250,6 +252,7 @@
     { g: 'Projects', i: 'project', t: 'Big data with Hadoop', h: 'MapReduce', k: 'hdfs java distributed', href: '/projects.html#hadoop' },
     { g: 'Projects', i: 'project', t: 'Battleship', h: 'C++11', k: 'game terminal', href: '/projects.html#battleship' },
     { g: 'Projects', i: 'project', t: 'Robot navigation with ROS2', h: 'Gazebo, SLAM', k: 'robotics mapping', href: '/projects.html#ros2' },
+    email && { g: 'Actions', i: 'action', t: 'Write me a message', k: 'email contact form hire phd collaborate', run: () => openComposer() },
     email && { g: 'Actions', i: 'action', t: 'Copy email address', h: email, k: 'mail contact', run: () => copyBtn.click() },
     { g: 'Actions', i: 'action', t: 'Switch light / dark theme', k: 'dark mode light mode appearance colour', run: () => themeBtn && themeBtn.click() },
     { g: 'Links', i: 'link', t: 'GitHub', h: 'MinmuthuWickramarathne', k: 'code repositories', href: 'https://github.com/MinmuthuWickramarathne', ext: true },
@@ -340,8 +343,8 @@
   addEventListener('keydown', e => {
     const el = document.activeElement;
     const typing = /INPUT|TEXTAREA|SELECT/.test(el.tagName) || el.isContentEditable;
-    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); dlg.open ? dlg.close() : openPalette(); }
-    else if (e.key === '/' && !typing && !dlg.open) { e.preventDefault(); openPalette(); }
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); if (dlg.open) dlg.close(); else if (!document.querySelector('dialog[open]')) openPalette(); }
+    else if (e.key === '/' && !typing && !document.querySelector('dialog[open]')) { e.preventDefault(); openPalette(); }
   });
 
   /* ---------- 11. Offline support ---------- */
@@ -458,5 +461,95 @@
         show(info);
       })
       .catch(() => { /* offline or rate-limited: leave the footer as it is */ });
+  }
+
+  /* ---------- 15. Message composer ---------- */
+  // GitHub Pages can't receive form posts, and I didn't want visitors' messages
+  // going through a third-party form service. So this form only prepares the
+  // email: the visitor sends it from their own account (mail app, Gmail or
+  // Outlook), or copies it. Nothing typed here is stored or sent by this site.
+  // Links with data-compose open it; the attribute's value, if any, is a project name.
+  let openComposer = () => {};
+  if (email) {
+    const cp = document.createElement('dialog');
+    cp.className = 'compose';
+    cp.setAttribute('aria-labelledby', 'cpTitle');
+    cp.innerHTML =
+      '<form novalidate>' +
+        '<div class="cp-head"><h2 id="cpTitle">Write me a message</h2>' +
+        '<button class="cp-x" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>' +
+        '<p class="cp-lead">This prepares an email to me. You send it from your own account.</p>' +
+        '<label for="cpAbout">What is it about?</label>' +
+        '<select id="cpAbout">' +
+          '<option>PhD or research opportunity</option>' +
+          '<option>Research collaboration</option>' +
+          '<option>Job or internship</option>' +
+          '<option value="project">Question about a project</option>' +
+          '<option value="Hello from your website">Something else</option>' +
+        '</select>' +
+        '<label for="cpName">Your name <span>(optional)</span></label>' +
+        '<input id="cpName" type="text" autocomplete="name" maxlength="80">' +
+        '<label for="cpMsg">Message</label>' +
+        '<textarea id="cpMsg" rows="6" maxlength="1500" aria-describedby="cpStatus"></textarea>' +
+        '<p class="cp-status" id="cpStatus" role="status"></p>' +
+        '<div class="cp-send">' +
+          '<button class="btn solid" type="submit">Open in email app</button>' +
+          '<button class="btn" type="button" data-via="gmail">Gmail</button>' +
+          '<button class="btn" type="button" data-via="outlook">Outlook</button>' +
+          '<button class="btn" type="button" data-via="copy">Copy</button>' +
+        '</div>' +
+      '</form>';
+    document.body.appendChild(cp);
+    const $c = sel => cp.querySelector(sel);
+    const about = $c('#cpAbout'), who = $c('#cpName'), msg = $c('#cpMsg'), status = $c('#cpStatus');
+    const projectOption = $c('option[value=project]');
+
+    openComposer = project => {
+      projectOption.textContent = 'Question about ' + (project || 'a project');
+      if (project) about.value = 'project';
+      status.textContent = '';
+      msg.removeAttribute('aria-invalid');
+      cp.showModal();
+      about.focus();
+    };
+
+    const send = async via => {
+      const text = msg.value.trim(), name = who.value.trim();
+      if (!text) {
+        status.textContent = 'Please add a message first.';
+        msg.setAttribute('aria-invalid', 'true');
+        return msg.focus();
+      }
+      const topic = about.value === 'project' ? projectOption.textContent : about.value;
+      const subject = topic + (name ? ' (from ' + name + ')' : '');
+      const body = text + (name ? '\n\n' + name : '');
+      const S = encodeURIComponent(subject), B = encodeURIComponent(body.replace(/\r?\n/g, '\r\n')); // email line breaks are CRLF
+      if (via === 'copy') {
+        try {
+          await navigator.clipboard.writeText('To: ' + email + '\nSubject: ' + subject + '\n\n' + body);
+          status.textContent = 'Copied, including the address and subject.';
+        } catch (e) {
+          msg.select();
+          status.textContent = "Copying is blocked here. The message is selected, so you can copy it yourself and send it to " + email + '.';
+        }
+      } else if (via === 'gmail') {
+        window.open('https://mail.google.com/mail/?view=cm&fs=1&to=' + email + '&su=' + S + '&body=' + B, '_blank', 'noopener');
+      } else if (via === 'outlook') {
+        window.open('https://outlook.office.com/mail/deeplink/compose?to=' + email + '&subject=' + S + '&body=' + B, '_blank', 'noopener');
+      } else {
+        location.href = 'mailto:' + email + '?subject=' + S + '&body=' + B;
+        // A page can't tell whether a mail app opened, so always point to the other ways.
+        status.textContent = "If your email app didn't open, use Gmail, Outlook or Copy.";
+      }
+    };
+
+    $c('form').addEventListener('submit', e => { e.preventDefault(); send('app'); });
+    cp.querySelectorAll('[data-via]').forEach(b => b.addEventListener('click', () => send(b.dataset.via)));
+    msg.addEventListener('input', () => { msg.removeAttribute('aria-invalid'); status.textContent = ''; });
+    $c('.cp-x').addEventListener('click', () => cp.close());
+    document.querySelectorAll('a[data-compose]').forEach(a => a.addEventListener('click', e => {
+      e.preventDefault();
+      openComposer(a.dataset.compose);
+    }));
   }
 }

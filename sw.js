@@ -11,14 +11,14 @@
  *
  * Bump VERSION to clear old caches after big changes.
  */
-const VERSION = 'v3';
+const VERSION = 'v4';
 const CACHE = 'site-' + VERSION;
 const FONTS = 'fonts-' + VERSION;
 
 // Saved when the service worker installs, so the main pages work offline straight away.
 const PRECACHE = [
   '/', '/index.html', '/research.html', '/projects.html', '/about.html', '/cv.html', '/404.html',
-  '/css/style.css', '/js/main.js', '/js/hero-gl.js', '/js/bone-scan.js', '/assets/bone-scan.webp', '/assets/photo.webp', '/assets/icon-192.png', '/manifest.webmanifest'
+  '/css/style.css', '/js/main.js', '/js/hero-gl.js', '/js/bone-scan.js', '/assets/bone-scan.webp', '/assets/photo.webp', '/assets/icon-192.png', '/assets/Minmuthu-Wickramarathne-CV.pdf', '/manifest.webmanifest'
 ];
 
 self.addEventListener('install', event => {
@@ -58,7 +58,8 @@ self.addEventListener('fetch', event => {
     fetch(req)
       .then(res => {
         // Copy the response before returning it: a response body can only be read once.
-        if (res.ok) { const copy = res.clone(); caches.open(CACHE).then(cache => cache.put(req, copy)); }
+        // Only full responses (200) can be saved; PDF viewers also ask for parts of a file (206).
+        if (res.status === 200) { const copy = res.clone(); caches.open(CACHE).then(cache => cache.put(req, copy)); }
         return res;
       })
       .catch(() => caches.match(req, { ignoreSearch: true })
