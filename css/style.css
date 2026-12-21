@@ -8,7 +8,7 @@
  * visitor's system setting through light-dark().
  *
  * Sections:
- *   Tokens, Base, Buttons, Header, Page hero, Animated scan, Reveal,
+ *   Tokens, Base, Buttons, Header, Page hero, Bone scan viewer, Reveal,
  *   Stats, Cards, Feature, Steps, Info boxes, Pills, Filters,
  *   Timeline, Skills, Glance list, Callout, Contact + footer, Pipeline,
  *   Command palette, Leakage demo, Animated borders, Scroll-driven progress,
@@ -161,24 +161,51 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset
   .portrait img{border-radius:24px}
 }
 
-/* Animated scan (home page SVG)
-   .sweep = moving scan line, .ring = pulsing circles,
-   .box = detection boxes drawn in, .lbl = labels fading in.
-   The nth-of-type delays stagger them so they do not all appear at once. */
-.scan{margin:0;justify-self:center;width:100%;max-width:370px;background:#f3f6f5;border-radius:22px;padding:18px 18px 12px;color:#20292a;box-shadow:0 40px 80px -30px #000c,0 0 0 1px #ffffff22;animation:up 1s .2s var(--ease) both;transition:transform .5s var(--ease)}
-.scan:hover{transform:translateY(-6px) rotate(-.6deg)}
-.scan svg{display:block;width:100%;height:auto}
-.scan figcaption{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:#5a6564;margin-top:8px}
-.sweep{animation:sweep 4.8s linear infinite}
-@keyframes sweep{from{transform:translateY(-40px)}to{transform:translateY(540px)}}
-.ring{transform-box:fill-box;transform-origin:center;animation:ring 2.6s ease-out infinite}
-.ring:nth-of-type(2){animation-delay:.8s}.ring:nth-of-type(3){animation-delay:1.6s}
-@keyframes ring{from{transform:scale(.6);opacity:.9}to{transform:scale(2.4);opacity:0}}
-.box{stroke-dasharray:110;animation:draw .9s var(--ease) both}
-.box:nth-of-type(1){animation-delay:1.1s}.box:nth-of-type(2){animation-delay:1.5s}.box:nth-of-type(3){animation-delay:1.9s}
-@keyframes draw{from{stroke-dashoffset:110}to{stroke-dashoffset:0}}
-.lbl{animation:pagein .6s both}
-.lbl:nth-of-type(1){animation-delay:1.6s}.lbl:nth-of-type(2){animation-delay:2s}.lbl:nth-of-type(3){animation-delay:2.4s}
+/* Interactive bone scan viewer (home page, js/bone-scan.js)
+   A dark "viewing station" card with the anterior and posterior views side by
+   side. The canvases hold the 160 x 440 image; the SVG on top of each holds the
+   crosshair and the model's boxes, in the same coordinates. */
+.scan{margin:0;justify-self:center;width:100%;max-width:390px;background:#081517;border-radius:22px;padding:14px;color:#cfe3e0;box-shadow:0 40px 80px -30px #000c,0 0 0 1px #ffffff1c;animation:up 1s .2s var(--ease) both;font-size:13px}
+.sv-top,.sv-bottom{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.sv-top{margin-bottom:12px}
+.sv-title{font-weight:600;color:#e8f2f0}
+.sv-title em{font-style:normal;font-weight:600;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:#ff8a80;border:1px solid #ff5a4e66;border-radius:999px;padding:2px 7px;margin-left:6px;vertical-align:1px}
+.sv-ctl{display:flex;gap:6px}
+.sv-btn{font:inherit;font-weight:600;font-size:12.5px;color:#9db0ad;background:#ffffff0d;border:1px solid #ffffff1f;border-radius:999px;padding:0 12px;min-height:32px;cursor:pointer;transition:background .25s,color .25s,border-color .25s}
+.sv-btn:hover{color:#fff;border-color:#ffffff44}
+.sv-btn[aria-pressed=true]{background:#ff5a4e;border-color:#ff5a4e;color:#fff}
+.sv-btn:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.sv-views{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sv-view{position:relative;aspect-ratio:160/440;border-radius:10px;overflow:hidden;background:#fff;cursor:crosshair;touch-action:pan-y}
+[data-cmap=hot] .sv-view{background:#000}
+.sv-view canvas,.sv-view svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+/* Labels in the corners, like a clinical display */
+.sv-lab,.sv-side{position:absolute;font:600 10.5px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.06em;color:#5d6b69;pointer-events:none}
+[data-cmap=hot] :is(.sv-lab,.sv-side){color:#8fa5a2}
+.sv-lab{top:8px;left:9px}
+.sv-side{bottom:8px}.sv-side.l{left:9px}.sv-side.r{right:9px}
+/* Crosshair: solid in the hovered view, dashed (linked) in the other one */
+.sv-cross{opacity:0;transition:opacity .2s}
+.sv-cross.on{opacity:1}
+.sv-cross line,.sv-cross circle{stroke:#ff5a4e;stroke-width:1;fill:none;vector-effect:non-scaling-stroke}
+.sv-cross line{stroke-opacity:.55}
+.sv-cross.linked line{stroke-dasharray:3 3;stroke-opacity:.4}
+.sv-cross.linked circle{stroke-dasharray:2 2}
+/* Model output boxes draw themselves in, one after another */
+.sv-box rect{fill:#ff5a4e14;stroke:#ff5a4e;stroke-width:1.4;vector-effect:non-scaling-stroke;stroke-dasharray:120;animation:draw .9s var(--ease) calc(var(--n)*.25s) both}
+.sv-box text{font:700 9px ui-monospace,SFMono-Regular,Menlo,monospace;fill:#d8392d;paint-order:stroke;stroke:#fff;stroke-width:2.5px;animation:pagein .5s calc(var(--n)*.25s + .5s) both}
+[data-cmap=hot] .sv-box text{fill:#fff;stroke:#000}
+@keyframes draw{from{stroke-dashoffset:120}to{stroke-dashoffset:0}}
+.sv-bottom{margin-top:12px;flex-wrap:wrap}
+.sv-win{display:flex;align-items:center;gap:8px;color:#9db0ad}
+.sv-win input{width:96px;accent-color:#ff5a4e}
+.sv-read{flex:1 1 160px;text-align:right;font:12px/1.35 ui-monospace,SFMono-Regular,Menlo,monospace;color:#cfe3e0;font-variant-numeric:tabular-nums;transition:color .2s}
+.scan.hit .sv-read{color:#ff8a80}
+.scan figcaption{font-size:12px;color:#7f9592;margin-top:8px;text-align:center}
+/* Without JavaScript: show the pre-rendered image instead of the live viewer */
+.sv-fallback{display:none;width:100%;height:auto;border-radius:10px}
+html:not(.js) .sv-fallback{display:block}
+html:not(.js) :is(.sv-views,.sv-ctl,.sv-bottom){display:none}
 
 /* ===== Reveal on scroll =====
    Only applies when html has the "js" class, so content is never hidden without JavaScript.

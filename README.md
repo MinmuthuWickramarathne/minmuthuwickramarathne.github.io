@@ -41,7 +41,7 @@ I built this site from scratch with plain **HTML, CSS and JavaScript**. It uses 
 - **Instant page loads.** Speculation Rules tell Chrome to prefetch a page when the visitor hovers over its link, so clicks feel instant.
 - **Structured data.** A JSON-LD `Person` block on the home page tells search engines who the site is about, with links to my GitHub and LinkedIn.
 - **Small extras.** A `humans.txt` file credits the site, and there's a short message in the browser console for anyone who looks under the hood.
-- **Animated SVG illustration.** The home page shows a hand-drawn "bone scan" with a scanning line, pulsing hot spots and detection boxes, animated with CSS only. It's an illustration, not real patient data.
+- **Interactive bone scan.** The home page has a simulated whole-body bone scan, generated in the browser by `js/bone-scan.js`. An anatomical model (about 150 shapes, each with its own tracer uptake for the anterior and posterior views) is drawn into a 160 × 440 matrix and blurred like a gamma camera image. Counts then build up as Poisson noise, so the image sharpens as it "acquires". Visitors can adjust the window (contrast), switch between grey and hot-iron colour maps, hover to read the anatomical region and pixel counts with a crosshair linked across both views, and toggle the "model output" boxes around three simulated lesions. It's not patient data, and a pre-rendered image (`assets/bone-scan.webp`) is shown if JavaScript is off.
 - **Scroll animations.** Sections fade in as they come into view, using the `IntersectionObserver` API, and the stats count up.
 - **Project filters.** A small piece of JavaScript shows or hides project cards by category.
 - **Accessibility.** The pages use semantic HTML, ARIA labels on the menu and filters, visible keyboard focus styles and a "skip to content" link. All animations turn off when the visitor has *reduced motion* enabled.
@@ -66,6 +66,7 @@ I built this site from scratch with plain **HTML, CSS and JavaScript**. It uses 
 ├── robots.txt        # Lets crawlers index the site and points them to the sitemap
 ├── assets/
 │   ├── photo.webp    # About page portrait (720×720, metadata removed)
+│   ├── bone-scan.webp  # Still image of the scan, shown when JavaScript is off
 │   ├── og-image.png  # Link-preview image (1200×630)
 │   ├── og-image.svg  # Editable source for the preview image
 │   ├── icon.svg      # Editable source for the app icons
@@ -73,6 +74,7 @@ I built this site from scratch with plain **HTML, CSS and JavaScript**. It uses 
 ├── css/
 │   └── style.css     # All styles (one shared stylesheet)
 ├── js/
+│   ├── bone-scan.js  # Interactive simulated bone scan (home page)
 │   ├── hero-gl.js    # WebGL shader background for the page headers
 │   └── main.js       # Menu, scroll effects, counters, filters, theme, spotlight, copy,
 │                     # pipeline tabs, command palette, service worker,

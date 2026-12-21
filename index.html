@@ -146,66 +146,37 @@
         <a class="btn" href="projects.html">View projects</a>
       </div>
     </div>
-    <!-- Animated "bone scan" drawn in SVG. This is an illustration only, not real
-         patient data. The animations (sweep, rings, boxes, labels) live in style.css. -->
-    <figure class="scan" aria-label="Animated illustration of a whole-body bone scan being analysed, with highlighted regions and detection boxes">
-  <svg viewBox="0 0 200 500" role="img">
-    <defs>
-      <filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="1.6"/></filter>
-      <filter id="glow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="3.5"/></filter>
-      <linearGradient id="film" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbfcfb"/><stop offset="1" stop-color="#e8eeec"/></linearGradient>
-      <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff5a4e" stop-opacity="0"/><stop offset="1" stop-color="#ff5a4e" stop-opacity=".22"/></linearGradient>
-      <clipPath id="frame"><rect width="200" height="500" rx="10"/></clipPath>
-    </defs>
-    <!-- Background "film" -->
-    <rect width="200" height="500" rx="10" fill="url(#film)"/>
-    <!-- Skeleton outline: skull, ribs, spine, pelvis and limbs (blurred slightly to look like a scan) -->
-    <g filter="url(#soft)" stroke="#3b4446" stroke-linecap="round" fill="none" opacity=".85">
-      <ellipse cx="100" cy="44" rx="25" ry="29" stroke-width="7"/>
-      <path d="M62 96 Q100 86 138 96" stroke-width="6"/>
-      <g stroke-width="4.5">
-        <path d="M95 110 Q70 104 62 124"/><path d="M105 110 Q130 104 138 124"/>
-        <path d="M95 126 Q68 120 60 142"/><path d="M105 126 Q132 120 140 142"/>
-        <path d="M95 142 Q68 136 60 158"/><path d="M105 142 Q132 136 140 158"/>
-        <path d="M95 158 Q70 152 62 174"/><path d="M105 158 Q130 152 138 174"/>
-        <path d="M95 174 Q72 168 66 188"/><path d="M105 174 Q128 168 134 188"/>
-        <path d="M95 190 Q76 185 72 200"/><path d="M105 190 Q124 185 128 200"/>
-      </g>
-      <g fill="#3b4446" stroke="none">
-        <circle cx="100" cy="82" r="5"/><circle cx="100" cy="95" r="5"/><circle cx="100" cy="108" r="5.5"/><circle cx="100" cy="121" r="5.5"/><circle cx="100" cy="134" r="5.5"/><circle cx="100" cy="147" r="6"/><circle cx="100" cy="160" r="6"/><circle cx="100" cy="173" r="6"/><circle cx="100" cy="186" r="6.5"/><circle cx="100" cy="199" r="6.5"/><circle cx="100" cy="212" r="7"/><circle cx="100" cy="225" r="7"/><circle cx="100" cy="238" r="7"/><circle cx="100" cy="251" r="7"/>
-      </g>
-      <path d="M100 262 Q78 254 66 268 Q62 292 84 302 Q96 300 100 290 Q104 300 116 302 Q138 292 134 268 Q122 254 100 262Z" stroke-width="6"/>
-      <path d="M62 98 L48 190 L40 268" stroke-width="6"/><path d="M138 98 L152 190 L160 268" stroke-width="6"/>
-      <path d="M86 302 L80 392 L82 478" stroke-width="7"/><path d="M114 302 L120 392 L118 478" stroke-width="7"/>
-    </g>
-    <!-- "Hot spots": the areas a model might flag as possible lesions -->
-    <g fill="#ff5a4e">
-      <circle cx="100" cy="186" r="7" filter="url(#glow)"/>
-      <circle cx="132" cy="148" r="5.5" filter="url(#glow)"/>
-      <circle cx="120" cy="280" r="6" filter="url(#glow)"/>
-    </g>
-    <!-- Pulsing rings around each hot spot -->
-    <g fill="none" stroke="#ff5a4e" stroke-width="1.4">
-      <circle class="ring" cx="100" cy="186" r="8"/>
-      <circle class="ring" cx="132" cy="148" r="7"/>
-      <circle class="ring" cx="120" cy="280" r="7.5"/>
-    </g>
-    <!-- Detection boxes that "draw" themselves in, like model output -->
-    <g fill="none" stroke="#d8392d" stroke-width="1.6">
-      <rect class="box" x="86" y="172" width="28" height="28" rx="2"/>
-      <rect class="box" x="121" y="137" width="22" height="22" rx="2"/>
-      <rect class="box" x="107" y="267" width="26" height="26" rx="2"/>
-    </g>
-    <g font-family="Hanken Grotesk, sans-serif" font-size="9" fill="#b3261e">
-      <text class="lbl" x="30" y="190">candidate</text>
-      <text class="lbl" x="148" y="146">candidate</text>
-      <text class="lbl" x="138" y="285">candidate</text>
-    </g>
-    <!-- Scanning line that sweeps from top to bottom on a loop -->
-    <g clip-path="url(#frame)"><g class="sweep"><rect x="0" y="0" width="200" height="40" fill="url(#beam)"/><rect x="0" y="39" width="200" height="1.5" fill="#ff5a4e" opacity=".8"/></g></g>
-  </svg>
-  <figcaption><span>Bone scan, anterior view</span><span>Illustration, not patient data</span></figcaption>
-</figure>
+    <!-- Interactive synthetic bone scan (js/bone-scan.js). The scan is generated in
+         the browser from a simple anatomical model: it is not patient data.
+         Anterior and posterior views side by side, as on a clinical display.
+         Without JavaScript, a pre-rendered image (sv-fallback) is shown instead. -->
+    <figure class="scan" id="scanViewer" data-cmap="gray" aria-label="Interactive simulated whole-body bone scan, anterior and posterior views, with three highlighted areas of increased uptake">
+      <div class="sv-top">
+        <span class="sv-title">Whole-body bone scan <em>simulated</em></span>
+        <div class="sv-ctl">
+          <button type="button" class="sv-btn" data-cmap aria-pressed="false" title="Switch between grey and hot-iron colour maps">Hot</button>
+          <button type="button" class="sv-btn" data-model aria-pressed="true" title="Show or hide the model's detections">Model</button>
+        </div>
+      </div>
+      <div class="sv-views">
+        <div class="sv-view" data-view="ant">
+          <canvas width="160" height="440"></canvas>
+          <svg viewBox="0 0 160 440" preserveAspectRatio="none" aria-hidden="true"></svg>
+          <span class="sv-lab">ANT</span><span class="sv-side l">R</span><span class="sv-side r">L</span>
+        </div>
+        <div class="sv-view" data-view="post">
+          <canvas width="160" height="440"></canvas>
+          <svg viewBox="0 0 160 440" preserveAspectRatio="none" aria-hidden="true"></svg>
+          <span class="sv-lab">POST</span><span class="sv-side l">L</span><span class="sv-side r">R</span>
+        </div>
+      </div>
+      <img class="sv-fallback" src="assets/bone-scan.webp" width="640" height="861" alt="Simulated whole-body bone scan, anterior and posterior views">
+      <div class="sv-bottom">
+        <label class="sv-win"><span>Window</span><input type="range" min="30" max="160" value="90" aria-label="Window: image contrast"></label>
+        <output class="sv-read">Ready</output>
+      </div>
+      <figcaption>Generated in your browser · not patient data</figcaption>
+    </figure>
   </div>
 </section>
 
@@ -318,5 +289,7 @@
 <script src="js/main.js"></script>
 <!-- Animated WebGL background for the page header (optional: the page works without it) -->
 <script src="js/hero-gl.js" defer></script>
+<!-- Interactive simulated bone scan in the hero -->
+<script src="js/bone-scan.js" defer></script>
 </body>
 </html>
