@@ -11,14 +11,14 @@
  *
  * Bump VERSION to clear old caches after big changes.
  */
-const VERSION = 'v1';
+const VERSION = 'v2';
 const CACHE = 'site-' + VERSION;
 const FONTS = 'fonts-' + VERSION;
 
 // Saved when the service worker installs, so the main pages work offline straight away.
 const PRECACHE = [
   '/', '/index.html', '/research.html', '/projects.html', '/about.html', '/cv.html', '/404.html',
-  '/css/style.css', '/js/main.js', '/assets/photo.webp', '/assets/icon-192.png', '/manifest.webmanifest'
+  '/css/style.css', '/js/main.js', '/js/hero-gl.js', '/assets/photo.webp', '/assets/icon-192.png', '/manifest.webmanifest'
 ];
 
 self.addEventListener('install', event => {

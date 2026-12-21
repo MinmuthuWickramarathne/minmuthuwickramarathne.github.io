@@ -15,6 +15,8 @@
  *  10. Command palette (⌘K / Ctrl K)
  *  11. Offline support (registers sw.js)
  *  12. A short message in the developer console
+ *  13. Data-leakage demo (research.html)
+ *  14. "Last updated" commit info in the footer, from the GitHub API
  *
  * Plain JavaScript, no libraries. Everything is wrapped in a block { ... }
  * so these variables don't leak into the global scope.
@@ -27,6 +29,9 @@
   /* ---------- 1. Header background + scroll progress bar ---------- */
   const head = document.getElementById('head');
   const bar = document.getElementById('progress');
+  // Newer browsers drive the bar with a CSS scroll-driven animation (see
+  // "Scroll-driven progress" in style.css), so JS only needs to do it elsewhere.
+  const cssProgress = !reduce && window.CSS && CSS.supports('animation-timeline: scroll()');
   const onScroll = () => {
     const y = scrollY;
     // Give the header a solid background once the page has scrolled a little,
@@ -34,6 +39,7 @@
     head.classList.toggle('scrolled', y > 24);
     // Progress = how far down the page we are, from 0 to 1.
     // scaleX is used instead of width because transforms are cheaper to animate.
+    if (cssProgress) return;
     const max = document.documentElement.scrollHeight - innerHeight;
     bar.style.transform = 'scaleX(' + (max > 0 ? y / max : 0) + ')';
   };
@@ -352,4 +358,105 @@
     'Tip: press ' + (isMac ? '⌘K' : 'Ctrl K') + ' to search the site.',
     'font:600 16px Georgia,serif;color:#ff5a4e', 'font:13px/1.6 system-ui,sans-serif'
   );
+
+  /* ---------- 13. Data-leakage demo (research.html only) ---------- */
+  // Simulates splitting 50 patients x 2 views = 100 images into 80% training
+  // and 20% test, either image by image or patient by patient, and counts how
+  // many test patients also have an image in training ("leaked").
+  const leakGrid = document.getElementById('leakGrid');
+  if (leakGrid) {
+    const N = 50, TEST = 0.2, RUNS = 1000;
+    let mode = 'image';
+    // Fisher-Yates shuffle: every order is equally likely.
+    const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
+    const range = n => [...Array(n).keys()];
+    // Returns, for each patient, [anterior in test?, posterior in test?]
+    const split = m => {
+      const out = range(N).map(() => [false, false]);
+      if (m === 'patient') shuffle(range(N)).slice(0, N * TEST).forEach(i => { out[i] = [true, true]; });
+      else shuffle(range(N * 2)).slice(0, N * 2 * TEST).forEach(k => { out[k >> 1][k & 1] = true; });
+      return out;
+    };
+    // A test patient is "leaked" when exactly one of their two views is in test.
+    const measure = s => s.reduce((acc, [a, b]) => {
+      if (a || b) { acc.test++; if (a !== b) acc.leak++; }
+      return acc;
+    }, { test: 0, leak: 0 });
+
+    const tiles = range(N).map(i => {
+      const t = document.createElement('div');
+      t.className = 'lk';
+      t.style.setProperty('--i', i);
+      t.innerHTML = '<span></span><span></span>';
+      leakGrid.appendChild(t);
+      return t;
+    });
+    const $ = id => document.getElementById(id);
+    const render = () => {
+      const s = split(mode), { test, leak } = measure(s);
+      tiles.forEach((t, i) => {
+        const [a, b] = s[i];
+        t.children[0].className = a ? 'te' : '';
+        t.children[1].className = b ? 'te' : '';
+        t.classList.toggle('leaked', a !== b);
+      });
+      // Average over many random splits, so one lucky shuffle can't mislead.
+      let sum = 0;
+      for (let r = 0; r < RUNS; r++) { const x = measure(split(mode)); sum += x.leak / x.test; }
+      $('lkNow').textContent = leak;
+      $('lkNowOf').textContent = ' of ' + test;
+      $('lkAvg').textContent = Math.round(sum / RUNS * 100) + '%';
+      $('lkNote').textContent = mode === 'image'
+        ? leak + ' of the ' + test + ' patients in the test set also have an image in training. The test score would partly measure memory, not generalisation.'
+        : 'No patient appears in both sets, so the test score reflects genuinely unseen patients. This is how my project splits the data.';
+      leakGrid.dataset.mode = mode;
+    };
+    document.querySelectorAll('.seg [data-mode]').forEach(b => b.addEventListener('click', () => {
+      mode = b.dataset.mode;
+      document.querySelectorAll('.seg [data-mode]').forEach(x => x.setAttribute('aria-pressed', x === b));
+      render();
+    }));
+    $('leakShuffle').addEventListener('click', render);
+    render();
+  }
+
+  /* ---------- 14. "Last updated" in the footer ---------- */
+  // Reads the latest commit of this site's repository from the public GitHub API
+  // and shows when the site was last updated. Cached for 10 minutes per tab, so
+  // moving between pages doesn't use up GitHub's rate limit. If anything fails,
+  // the footer simply stays as it is.
+  const footWrap = document.querySelector('.site-foot .wrap');
+  if (footWrap && window.fetch) {
+    const KEY = 'lastCommit';
+    const API = 'https://api.github.com/repos/MinmuthuWickramarathne/minmuthuwickramarathne.github.io/commits?per_page=1';
+    const ago = iso => {
+      const sec = (new Date(iso) - Date.now()) / 1000;
+      const rtf = new Intl.RelativeTimeFormat('en-GB', { numeric: 'auto' });
+      for (const [unit, size] of [['year', 31536e3], ['month', 2592e3], ['week', 604800], ['day', 86400], ['hour', 3600], ['minute', 60]]) {
+        if (Math.abs(sec) >= size) return rtf.format(Math.round(sec / size), unit);
+      }
+      return 'just now';
+    };
+    const show = c => {
+      const a = document.createElement('a');
+      a.className = 'build';
+      a.href = c.url; a.target = '_blank'; a.rel = 'noopener';
+      a.title = 'Latest change: ' + c.msg; // set as a property, so the text can't inject HTML
+      a.innerHTML = '<i aria-hidden="true"></i>';
+      a.append('Updated ' + ago(c.date) + ' · ');
+      const code = document.createElement('code'); code.textContent = c.sha; a.append(code);
+      footWrap.firstElementChild.after(a);
+    };
+    let cached = null;
+    try { cached = JSON.parse(sessionStorage.getItem(KEY)); } catch (e) {}
+    if (cached && Date.now() - cached.at < 6e5) show(cached);
+    else fetch(API, { headers: { Accept: 'application/vnd.github+json' } })
+      .then(r => r.ok ? r.json() : Promise.reject())
+      .then(([c]) => {
+        const info = { sha: c.sha.slice(0, 7), date: c.commit.committer.date, msg: c.commit.message.split('\n')[0], url: c.html_url, at: Date.now() };
+        try { sessionStorage.setItem(KEY, JSON.stringify(info)); } catch (e) {}
+        show(info);
+      })
+      .catch(() => { /* offline or rate-limited: leave the footer as it is */ });
+  }
 }

@@ -31,6 +31,10 @@ I built this site from scratch with plain **HTML, CSS and JavaScript**. It uses 
 - **Link previews.** Open Graph tags and a 1200×630 preview image (`assets/og-image.png`, made from `assets/og-image.svg`) give a proper card when the site is shared on LinkedIn, WhatsApp and similar apps.
 - **Copy email button** with a small accessible toast message.
 - **Command palette.** Press <kbd>⌘K</kbd> / <kbd>Ctrl K</kbd> (or <kbd>/</kbd>) on any page to search pages, projects and actions, then use the arrow keys and Enter. It's built on the native `<dialog>` element and follows the ARIA combobox pattern.
+- **WebGL backgrounds.** Each page header has a flowing, topographic-style background drawn by a fragment shader (`js/hero-gl.js`), using domain-warped fractal noise in the site colours. A soft glow follows the cursor. It renders at reduced resolution, pauses when off-screen or in a background tab, checks its own frame rate and lowers its quality (or settles on a still frame) on slow devices, and is skipped entirely without WebGL or with reduced motion on.
+- **Data-leakage demo.** An interactive simulation on the Research page shows why the data is split by patient and not by image: 50 simulated patients with two views each, split either way, with the share of "leaked" test patients averaged over 1,000 random splits. It uses random placeholder data only.
+- **Live footer.** The footer shows when the site was last updated and the latest commit, read from the public GitHub API and cached per tab.
+- **Modern CSS.** A scroll-driven animation (`animation-timeline: scroll()`) runs the reading bar off the main thread, `@property` animates a light that orbits the featured cards, and `:has()` styles the demo based on its state. Older browsers fall back gracefully.
 - **Interactive pipeline.** The Research page has a five-stage diagram of the project pipeline. Each stage is a tab (WAI-ARIA tabs pattern, with arrow-key support) that shows what that stage involves.
 - **Printable CV.** `cv.html` has its own print stylesheet (`@media print`, `@page`), so printing it gives a clean black-on-white CV without the header, footer or buttons. There's no separate PDF to keep in sync.
 - **Works offline.** A service worker (`sw.js`) saves the site the first time it's visited. It uses "network first", so visitors always get the latest version when online and the saved copy only when the connection drops. A web app manifest and icons let phones add the site to the home screen.
@@ -69,8 +73,10 @@ I built this site from scratch with plain **HTML, CSS and JavaScript**. It uses 
 ├── css/
 │   └── style.css     # All styles (one shared stylesheet)
 ├── js/
+│   ├── hero-gl.js    # WebGL shader background for the page headers
 │   └── main.js       # Menu, scroll effects, counters, filters, theme, spotlight, copy,
-│                     # pipeline tabs, command palette, service worker
+│                     # pipeline tabs, command palette, service worker,
+│                     # leakage demo, live footer
 └── README.md
 ```
 
