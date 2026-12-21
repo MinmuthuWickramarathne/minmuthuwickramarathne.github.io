@@ -144,6 +144,13 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset
 /* Slightly smaller than other page titles: the long surname has to fit next to the scan illustration */
 .home-hero h1{margin:4px 0 20px;font-size:clamp(40px,5.2vw,70px)}
 @media(max-width:860px){.home-hero .wrap{grid-template-columns:minmax(0,1fr)}.home-hero{min-height:0}}
+/* Desktop: keep the whole scan card on screen, even on short laptop screens.
+   The card is about 1.375 x its width + 120px tall, so its width is capped by the
+   viewport height (minus the header and some breathing room). */
+@media(min-width:861px){
+  .home-hero{padding-top:calc(var(--head) + 28px);padding-bottom:36px}
+  .home-hero .scan{max-width:clamp(280px,calc((100svh - var(--head) - 64px - 120px) / 1.375),390px)}
+}
 
 /* About hero: text beside a portrait photo.
    The photo sits in a rounded frame with a thin coral ring offset behind it,
@@ -196,10 +203,11 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset
 .sv-box text{font:700 9px ui-monospace,SFMono-Regular,Menlo,monospace;fill:#d8392d;paint-order:stroke;stroke:#fff;stroke-width:2.5px;animation:pagein .5s calc(var(--n)*.25s + .5s) both}
 [data-cmap=hot] .sv-box text{fill:#fff;stroke:#000}
 @keyframes draw{from{stroke-dashoffset:120}to{stroke-dashoffset:0}}
-.sv-bottom{margin-top:12px;flex-wrap:wrap}
+.sv-bottom{margin-top:12px;flex-wrap:wrap;row-gap:8px}
 .sv-win{display:flex;align-items:center;gap:8px;color:#9db0ad}
 .sv-win input{width:96px;accent-color:#ff5a4e}
-.sv-read{flex:1 1 160px;text-align:right;font:12px/1.35 ui-monospace,SFMono-Regular,Menlo,monospace;color:#cfe3e0;font-variant-numeric:tabular-nums;transition:color .2s}
+/* Readout gets its own row with room for two lines, so the card never changes height on hover */
+.sv-read{flex:1 1 100%;min-height:2.7em;text-align:left;font:12px/1.35 ui-monospace,SFMono-Regular,Menlo,monospace;color:#cfe3e0;font-variant-numeric:tabular-nums;transition:color .2s}
 .scan.hit .sv-read{color:#ff8a80}
 .scan figcaption{font-size:12px;color:#7f9592;margin-top:8px;text-align:center}
 /* Without JavaScript: show the pre-rendered image instead of the live viewer */
